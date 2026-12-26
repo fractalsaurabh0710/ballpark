@@ -33,7 +33,7 @@ button{font:inherit;color:var(--ink);cursor:pointer;border:0;background:none;tou
 .dots{display:flex;gap:5px}
 .dots i{width:11px;height:11px;border-radius:50%;background:#54379f}
 .dots .on{background:var(--cream)}.dots .hit{background:var(--lime)}.dots .ok{background:var(--sky)}.dots .bad{background:var(--pink)}
-.stage{flex:1;min-height:150px;position:relative}
+.stage{flex:1;min-height:138px;position:relative}
 
 /* home */
 h1{font-size:min(26vw,126px);font-stretch:75%;font-weight:800;line-height:.78;letter-spacing:-.01em;text-align:center;color:var(--cream);text-shadow:0 .035em 0 var(--pink),0 .07em 0 #7a1f63;padding-bottom:.12em}
@@ -54,12 +54,12 @@ h1{font-size:min(26vw,126px);font-stretch:75%;font-weight:800;line-height:.78;le
 .game span{padding:0 16px 0 8px;font-weight:700;font-size:.95rem;text-align:right;line-height:1.1}
 
 /* the jumbotron */
-.jumbo{position:relative;background:var(--card);border-radius:22px;padding:14px 16px 12px;margin-top:16px;box-shadow:0 0 0 3px var(--line),0 9px 0 -1px #0c0322}
+.jumbo{position:relative;background:var(--cream);color:var(--ink);border-radius:22px;padding:16px 18px 14px;margin-top:12px;box-shadow:0 7px 0 #b79f86}
 .jumbo::before{content:"";position:absolute;left:17%;right:17%;top:-90px;height:87px;border:solid var(--line);border-width:0 4px;z-index:-1}
-#q{margin:4px 0 14px}
-h2{font-size:1.42rem;line-height:1.14;font-weight:800;text-wrap:balance}
-.counts{font-size:.95rem;margin-top:6px;color:#d9c8f2}
-.bulbs{display:flex;justify-content:space-between;margin-top:11px}
+#q{margin:4px 0 14px;font-size:1.5rem}
+h2{font-size:1.72rem;line-height:1.13;font-weight:750;letter-spacing:-.01em;text-wrap:balance}
+.counts{font-size:1.02rem;font-weight:500;line-height:1.3;margin-top:8px;color:#4a3578}
+.bulbs{display:flex;justify-content:space-between;margin-top:13px;background:var(--ink);border-radius:9px;padding:5px 8px}
 .bulbs i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px var(--amber);transition:background .2s,box-shadow .2s}
 .bulbs i.off{background:#3d2478;box-shadow:none}
 .bulbs.hot i:not(.off){background:var(--pink);box-shadow:0 0 9px var(--pink)}
@@ -92,16 +92,16 @@ input[type=range]::-moz-range-thumb{width:48px;height:48px;border:0;border-radiu
 /* landing */
 
 .wait .after,.wait .deck,.landed .mine{visibility:hidden}
-.slot{display:grid}.slot>*{grid-area:1/1;text-align:center}.asked{margin:0 0 8px;text-align:center;line-height:1.25;text-wrap:balance}.mine .big{color:var(--amber);font-size:min(21vw,6rem)}.landed .deck{animation:pop .3s var(--spring) both}
+.slot{display:grid}.slot>*{grid-area:1/1;text-align:center}.asked{margin:0 0 8px;text-align:center;line-height:1.25;text-wrap:balance}.mine .big{color:#7a3fd0;font-size:min(21vw,6rem)}.jumbo .unit em{color:#b3126b}.landed .deck{animation:pop .3s var(--spring) both}
 .truth{text-align:center}
-.truth .big{color:var(--cream);font-size:min(21vw,6rem)}
+.truth .big{color:var(--ink);font-size:min(21vw,6rem)}
 .stamp{position:absolute;z-index:2;top:4px;left:2px;white-space:nowrap;background:var(--c);color:var(--ink);border-radius:12px;padding:5px 14px 7px;font-size:1.5rem;font-weight:800;line-height:1.1;transform:rotate(-4deg);box-shadow:0 5px 0 #0c0322}
 .landed .stamp{animation:stamp .45s var(--spring) both}
 @keyframes stamp{from{transform:rotate(-16deg) scale(1.8);opacity:0}}
 .landed .truth{animation:pop .35s var(--spring) both}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
-.you{font-weight:700;text-align:center;margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}
-.fact{font-size:1.06rem;line-height:1.35}
+.you{font-weight:700;text-wrap:balance;text-align:center;margin-top:8px;padding-top:8px;border-top:3px dotted #cdb79a}
+.fact{font-size:1.14rem;font-weight:500;line-height:1.35}
 a{color:var(--sky);font-weight:700;font-size:.92rem;display:inline-block;padding:9px 0 11px;line-height:1.2}
 #vs:not(:empty){font-weight:800;color:var(--lime);margin-bottom:6px}
 .marks{display:flex;justify-content:center;gap:6px;font-size:1.75rem;line-height:1.2}
@@ -109,8 +109,8 @@ a{color:var(--sky);font-weight:700;font-size:.92rem;display:inline-block;padding
 .persona{text-align:center;margin:6px 0 12px}
 .persona b{display:block;font-size:1.5rem;font-weight:800;line-height:1.15}
 textarea{width:100%;margin-top:10px;border-radius:14px;padding:12px;font:inherit;background:var(--cream);color:var(--ink);resize:none;user-select:all}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:690px){.stage{min-height:110px}.home .stage{min-height:120px}h2{font-size:1.28rem}.jumbo{margin-top:6px;padding:10px 14px}.each{margin-top:2px}.btn{min-height:52px}}
+.sr{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:690px){.stage{min-height:110px}.home .stage{min-height:120px}h2{font-size:1.5rem}.jumbo{margin-top:4px;padding:11px 15px}.each{margin-top:2px}.btn{min-height:52px}}
 @media(max-height:690px){.truth .big,.mine .big{font-size:min(17vw,4.6rem)}.asked{font-size:.88rem;margin-bottom:4px}.you{margin-top:5px;padding-top:5px}}
 @media(max-height:640px){.stage{min-height:84px}.dial button{min-height:40px}input[type=range]{height:50px}.ticks{margin-bottom:5px}.deck{padding:9px 12px}.fact{font-size:1rem}.persona{margin:2px 0 8px}.persona b{font-size:1.3rem}.pair{margin-top:6px}.quiet{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -124,200 +124,141 @@ textarea{width:100%;margin-top:10px;border-radius:14px;padding:12px;font:inherit
 <script>
 "use strict";
 /*DATA*/
-// Figures checked against the linked pages on 26 December 2026. Wikipedia's and Chess.com's are live counters.
-// The first argument names the question in results and on Reddit; keep it stable.
-const Q = (id, question, unit, answer, counts, fact, source, url) => ({id, question, unit, answer, counts, fact, source, url});
-const GAMES = [
-{name:"Snacks, screens & stages", color:"#ff4fa3", qs:[
- Q("KPop Demon Hunters", "Golden! How many views did KPop Demon Hunters rack up in its first 91 days on Netflix?","views",325.1e6,
-  "Netflix views: total hours watched divided by the film's running time.",
-  "That buried the No. 2 film, Red Notice, which managed 230.9 million.",
-  "Netflix Tudum, all-time Top 10","https://www.netflix.com/tudum/top10/most-popular"),
- Q("instant noodles", "Slurp. How many servings of instant noodles did humanity inhale in 2025?","servings",123.4e9,
-  "Estimated global demand, counted in single servings.",
-  "China and Hong Kong alone got through 43 billion. Indonesia came next with 14.5 billion.",
-  "World Instant Noodles Association","https://instantnoodles.org/en/noodles/demand/trivia/"),
- Q("Mario Kart 8", "Mario Kart 8 Deluxe: how many copies have been blue-shelled into homes?","copies",72e6,
-  "Units sold worldwide since launch, to 30 September 2026.",
-  "Animal Crossing: New Horizons is next on the Switch list at 50.63 million.",
-  "Nintendo sales data","https://www.nintendo.co.jp/ir/en/finance/software/switch.html"),
- Q("Eras Tour", "Friendship bracelets out: about how many tickets did the Eras Tour (2023–2024) sell?","tickets",10.055e6,
-  "All shows on the tour. This is Pollstar's estimate.",
-  "It ran for 149 shows, with an estimated average crowd of 67,487.",
-  "Pollstar (industry tracker)","https://news.pollstar.com/2024/12/09/taylor-swifts-eras-tour-sets-all-time-touring-record-breaking-2b/"),
- Q("emojis", "How many emojis are there? Yes, ALL of them.","emojis",3972,
-  "Emoji version 18.0 total, counting every skin tone, flag and combo.",
-  "2,430 of them are people and body parts. Only 270 are flags.",
-  "Unicode Consortium","https://www.unicode.org/emoji/charts/emoji-counts.html"),
- Q("Baby Shark", "Doo doo doo doo doo doo: how many views did Baby Shark have on YouTube by February 2026?","views",16643177027,
-  "Views of the Baby Shark Dance video, as of 4 February 2026.",
-  "That's about two plays for every human alive. The girl singing was 10 years old.",
-  "Guinness World Records","https://www.guinnessworldrecords.com/world-records/95003-most-viewed-video-online"),
- Q("GTA V", "How many copies of GTA V have been shipped while we all waited for GTA VI?","copies",230e6,
-  "Units sold in to shops and stores across three console generations, to 30 June 2026. The maker says 'over' this figure.",
-  "The whole Grand Theft Auto series is at almost 475 million.",
-  "Game Developer, from Take-Two's results","https://www.gamedeveloper.com/business/gta-v-surpasses-230-million-sales-months-before-gta-vi-touches-down"),
- Q("Eurovision", "Glitter, key changes, chaos: how many people did Eurovision 2026 reach on TV?","people",132e6,
-  "TV reach across 35 markets, as the organisers count it.",
-  "In Finland, 92.8% of everyone watching TV had the final on.",
-  "European Broadcasting Union","https://www.ebu.ch/news/2026/06/bangaranga-70th-eurovision-song-contest-huge-hit-with-young-audiences-as-world-s-largest-live-music-event-celebrates-seven-decad"),
- Q("eggs", "Crack on: how many tonnes of eggs did the world's birds lay for us in 2024?","tonnes",100e6,
-  "World egg production, all farmed birds. 1 tonne is 1,000 kg.",
-  "6 in every 100 tonnes didn't come from hens at all.",
-  "UN FAO, production statistics 2010–2024","https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en"),
- Q("Ne Zha 2", "A demon kid beat all of Hollywood. How much has Ne Zha 2, 2025's biggest film, made in cinemas worldwide?","US$",2270700370,
-  "Ticket sales to date, all countries.",
-  "99% of that money came from outside the US and Canada.",
-  "Box Office Mojo (industry tracker)","https://www.boxofficemojo.com/year/world/2025"),
- Q("Spotify", "Skip, skip, replay: how many monthly users did Spotify have in July–September 2026?","users",788e6,
-  "Monthly active users, free and paid, as Spotify reports them.",
-  "306 million of them pay for Premium.",
-  "Spotify Q3 2026 company results","https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/"),
- Q("recorded music", "Bops pay. How much money did recorded music pull in worldwide in 2025?","US$",31.7e9,
-  "Revenue to record companies: streaming, physical, downloads and licensing. No concert tickets.",
-  "Streaming made 69.6% of it, and Latin America grew fastest at 17.1%.",
-  "IFPI Global Music Report 2026","https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/")
-]},
-{name:"Wild planet", color:"#5cd6ff", qs:[
- Q("snake bites", "Nope ropes: how many people get bitten by a snake every year?","people a year",5.4e6,
-  "WHO estimate of all snake bites worldwide, venomous or not.",
-  "Between 81,410 and 137,880 people a year die from them.",
-  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"),
- Q("shark bites", "Cue the cello: how many people did sharks bite, unprovoked, in all of 2025?","people",65,
-  "Confirmed unprovoked bites worldwide, for the whole year.",
-  "Nine were fatal. Some reported 'shark' bites get thrown out because another fish did it.",
-  "Florida Museum, International Shark Attack File","https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/"),
- Q("open-air pooping", "No loo, no door, no nothing: how many people still poop in the open?","people",354e6,
-  "People practising open defecation in 2024.",
-  "3.4 billion people still lacked safely managed sanitation that year.",
-  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/sanitation"),
- Q("fish farming", "Fish farming is huge. How many tonnes of fish, shellfish and other water critters did we FARM in 2024?","tonnes",103e6,
-  "Farmed aquatic animals only. No wild catch, no seaweed.",
-  "2024 was the first year fish farms topped 100 million tonnes.",
-  "UN FAO, State of World Fisheries and Aquaculture 2026","https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en"),
- Q("deforestation", "Timber! How many hectares of forest got cleared per year, on average, in 2015–2025?","hectares a year",10.9e6,
-  "Forest turned into other land use. New trees aren't subtracted. 1 hectare is a 100 m square.",
-  "It was 17.6 million hectares a year in 1990–2000. Forests still cover 32% of land.",
-  "UN FAO, Forest Resources Assessment 2025","https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en"),
- Q("trees", "Somebody counted. How many trees are there on Earth?","trees",3.04e12,
-  "A 2015 estimate built from satellite images and forest counts.",
-  "There were nearly twice as many before humans got busy: the total is down about 46%.",
-  "Yale University, study in Nature","https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them"),
- Q("ants", "How many ants are alive right now?","ants",20e15,
-  "A 2022 estimate, and the scientists say it's on the low side.",
-  "Together they outweigh every wild bird and wild mammal combined.",
-  "Phys.org, on a study in PNAS","https://phys.org/news/2022-09-ants-earth-quadrillion.html"),
- Q("wild birds", "Look up: how many wild birds are flapping about the planet?","birds",50e9,
-  "A 2021 estimate from bird-spotters' sightings, 2010–2019. The true range is wide.",
-  "The house sparrow wins, with about 1.6 billion of them.",
-  "UNSW Sydney","https://www.unsw.edu.au/newsroom/news/2021/05/from-avocet-to-zebra-finch--big-data-study-finds-more-than-50-bi"),
- Q("T. rexes", "How many T. rexes ever stomped around, in total?","T. rexes",2.5e9,
-  "Every one that ever lived, over the whole run of the species. A 2021 estimate with a very wide range.",
-  "The scientist behind it had been pestering his colleagues with this question for years.",
-  "UC Berkeley, study in Science","https://news.berkeley.edu/2021/04/15/how-many-t-rexes-were-there-billions/"),
- Q("gut worms", "Sorry about this one. How many people have worms living in their gut?","people",1.5e9,
-  "People infected with soil-transmitted worms. A WHO estimate, 2023.",
-  "Adult worms can put out thousands of eggs each day.",
-  "UN WHO fact sheet, 2023","https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"),
- Q("mountain gorillas", "How many mountain gorillas are left in the wild?","gorillas",1063,
-  "The latest count, still current in October 2025.",
-  "Counters tell them apart by testing the DNA in their poo.",
-  "WWF","https://www.wwf.org.uk/node/50536"),
- Q("alien planets", "How many planets have we confirmed around other stars?","planets",6488,
-  "Confirmed exoplanets in NASA's archive, end of 2026.",
-  "Two of the ones added this year are as big as Jupiter and about as dense as cotton candy.",
-  "NASA Exoplanet Archive","https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html"),
- Q("fossil CO₂", "Take a deep breath. How many tonnes of fossil CO₂ is the world forecast to puff out in 2026?","tonnes of CO₂",38.2e9,
-  "A projection. CO₂ from fossil sources; land-use change is left out.",
-  "India's fossil emissions are projected to rise 4.4% in 2026, while the world total dips 0.4%.",
-  "Global Carbon Budget 2026","https://globalcarbonbudget.org/gcb-2026/the-global-carbon-budget-faqs-2026/")
-]},
-{name:"Humans vs. machines", color:"#ffb52e", qs:[
- Q("robots", "The robots are coming. How many new industrial robots clocked in during 2025?","robots",603000,
-  "Factory robots newly installed that year, not the total at work.",
-  "Asia took 76% of them.",
-  "International Federation of Robotics","https://ifr.org/worldrobotics/report-2026"),
- Q("Roblox", "Oof. How many people played Roblox on an average day in July–September 2026?","daily players",138e6,
-  "Daily active users, as Roblox reports them.",
-  "Together they clocked 34 billion hours in that one quarter.",
-  "Roblox investor relations","https://ir.roblox.com/"),
- Q("Wikipedia edits", "Edit wars! How many edits has English Wikipedia had, ever?","edits",1388607307,
-  "All page edits since it was set up, as of 26 December 2026.",
-  "All that typing has produced 7,281,068 articles.",
-  "Wikipedia's own statistics (live)","https://en.wikipedia.org/wiki/Special:Statistics"),
- Q("Nintendo Switch", "How many original Nintendo Switch consoles have been sold?","consoles",157.2e6,
-  "Units sold worldwide to 30 September 2026. Switch 2 not included.",
-  "That beats the Nintendo DS at 154.02 million and the Game Boy at 118.69 million.",
-  "Nintendo sales data","https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
- Q("internet users", "Hello from in here. How many people use the internet in 2026?","people",6.3e9,
-  "Individuals online. A 2026 estimate.",
-  "93% of people in high-income countries are online, against 32% in low-income ones.",
-  "UN ITU, Facts and Figures 2026","https://www.itu.int/en/ITU-D/Statistics/pages/facts/default.aspx"),
- Q("smartphones", "New phone, who dis: how many smartphones shipped worldwide in just July–September 2026?","phones",258.1e6,
-  "Units shipped by makers in one quarter, not sales to people. Tracker estimate.",
-  "That was down 21.2% on a year earlier, the steepest quarterly drop IDC has recorded.",
-  "IDC (industry tracker)","https://www.idc.com/promo/smartphone-market-share"),
- Q("e-waste", "Dead phones, sad toasters: how many tonnes of electronics did we bin in 2022?","tonnes",62e6,
-  "Thrown-away electrical and electronic equipment.",
-  "Only 22.3% was recorded as properly collected and recycled.",
-  "UN ITU, Global E-waste Monitor 2024","https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx"),
- Q("humans ever", "How many humans have ever been born?","humans",117e9,
-  "Everyone, ever, including you. A rough estimate from 2022.",
-  "The sums start with just two people.",
-  "Population Reference Bureau","https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/"),
- Q("lost containers", "Oops. How many shipping containers fell into the sea in 2025?","containers",1478,
-  "Containers lost at sea worldwide, estimated by the shipping industry.",
-  "One sinking ship took 640 of them down with it. About 280 million made it.",
-  "World Shipping Council","https://www.worldshipping.org/news/world-shipping-council-releases-containers-lost-at-sea-report-2026-update"),
- Q("satellites", "How many working satellites are circling over your head?","satellites",15700,
-  "Satellites still functioning, as of November 2026.",
-  "About 4,000 more are up there switched off or dead.",
-  "European Space Agency","https://sdup.esoc.esa.int/discosweb/statistics/"),
- Q("space junk", "How many bits of space junk, marble-sized to fist-sized, are whizzing round the Earth?","pieces",1.5e6,
-  "Debris from 1 cm to 10 cm across. A European Space Agency model estimate for 2026.",
-  "Add the crumbs, 1 mm to 1 cm, and there are another 230 million.",
-  "European Space Agency","https://sdup.esoc.esa.int/discosweb/statistics/"),
- Q("Moon rocks", "How many kilograms of Moon did the Apollo astronauts haul home?","kg",382,
-  "All rocks, pebbles, sand and dust from six landings, 1969–1972.",
-  "The soil has bits of the Sun in it: solar radiation got trapped in the dust.",
-  "NASA Lunar Sample Laboratory","https://curator.jsc.nasa.gov/lunar/"),
- Q("airport crowds", "Boarding now: how many passengers did all the world's airports handle in 2025?","passengers",9.8e9,
-  "Counted at each airport, so one flight counts at departure and again on arrival.",
-  "Guangzhou's airport sank to 57th busiest in 2022, then bounced back to 9th in 2025.",
-  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
- Q("Atlanta airport", "Shoes off, laptop out: how many passengers squeezed through Atlanta, the world's busiest airport, in 2025?","passengers",106302208,
-  "Arrivals plus departures; people in direct transit count once.",
-  "Traffic actually slipped 1.6% from 2024 and Atlanta still came first.",
-  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
- Q("reading", "How many adults on Earth can't read or write?","adults",739e6,
-  "UNESCO figure from 2025.",
-  "UNESCO tells the story of Gogo from Kenya, called the world's oldest primary school pupil.",
-  "UN UNESCO","https://www.unesco.org/en/literacy"),
- Q("headaches", "Ow. How many people had a headache disorder in 2021?","people",3.1e9,
-  "Migraine, tension-type and the rest. A WHO estimate.",
-  "That's about 40% of everyone.",
-  "UN WHO fact sheet, 2025","https://www.who.int/news-room/fact-sheets/detail/headache-disorders"),
- Q("Chess.com", "Pawn to e4: how many members has Chess.com signed up?","members",313355049,
-  "All accounts ever made and still listed, as of 26 December 2026.",
-  "They play more than ten million games a day.",
-  "Chess.com member count (live)","https://www.chess.com/members")
-]}];
-const SECONDS = 25, READ = 3;
+const SECONDS = 25, READ = 4;
 // Day 1 is 26 December 2026; everyone gets the same seven questions on the same UTC day.
-const DAY = Math.floor((Date.now() - Date.UTC(2026,11,26))/864e5) + 1;
-const POOL = GAMES.flatMap(g => g.qs);
-// Every daily opens on one of these.
-const HOOKS = ["ants","shark bites","T. rexes","trees","gut worms","humans ever","open-air pooping","snake bites","emojis","Moon rocks","Baby Shark","satellites","space junk","lost containers","mountain gorillas","instant noodles","wild birds","alien planets"];
-// The pool is shuffled once per cycle and dealt seven a day, so nothing repeats within a cycle.
-// Add questions to GAMES and the cycle gets longer by itself.
-function dailyQs(day){
-  const pool = [...POOL], days = Math.floor(pool.length/7), nth = (day-1)%days;
-  let seed = (Math.floor((day-1)/days)+1)*2654435761 >>> 0;
-  const rand = () => (seed = (seed*1664525 + 1013904223) >>> 0) / 4294967296;
-  for(let i=pool.length-1;i>0;i--){ const j = Math.floor(rand()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
-  const openers = pool.filter(q => HOOKS.includes(q.id)).slice(0,days), rest = pool.filter(q => !openers.includes(q));
-  return [openers[nth], ...rest.slice(nth*6, nth*6+6)];
-}
+const DAY = globalThis.BALLPARK_DAY ?? Math.floor((Date.now() - Date.UTC(2026,11,26))/864e5) + 1;
+const GAMES = [{name:"Snacks, screens & stages", color:"#ff4fa3"}, {name:"Wild planet", color:"#5cd6ff"}, {name:"Humans vs. machines", color:"#ffb52e"}];
+// Figures checked against the linked pages on 26 December 2026.
+// id (keep it stable), game, question, unit, answer, what's counted, fact, source, link
+const Q = (id, g, question, unit, answer, counts, fact, source, url) => ({id, g, question, unit, answer, counts, fact, source, url});
+// The daily round takes these in order, seven a day. ONLY ADD TO THE END: changing the order changes today's round.
+const POOL = [
+// day 1
+Q("ants", 1, "How many ants are alive right now?", "ants", 20e15, "A 2022 estimate, and probably too low.", "They outweigh all wild birds and mammals together.", "Phys.org, on a study in PNAS", "https://phys.org/news/2022-09-ants-earth-quadrillion.html"),
+Q("bad teeth", 2, "How many people have tooth or gum disease?", "people", 3.7e9, "Oral diseases, worldwide. A 2025 figure.", "Untreated tooth decay is the commonest health problem there is.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/oral-health"),
+Q("wild birds", 1, "How many wild birds are there?", "birds", 50e9, "A 2021 estimate. The true range is wide.", "The house sparrow is the most common.", "UNSW Sydney", "https://www.unsw.edu.au/newsroom/news/2021/05/from-avocet-to-zebra-finch--big-data-study-finds-more-than-50-bi"),
+Q("youtube uploads", 0, "How many videos are uploaded to YouTube every day?", "videos a day", 20e6, "An average, from YouTube in 2026.", "That's about 230 every second.", "YouTube", "https://blog.youtube/press/"),
+Q("couch potatoes", 2, "How many adults don't exercise enough?", "adults", 1.8e9, "Worldwide. A WHO figure for 2022.", "That's 31% of all adults.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/physical-activity"),
+Q("home alone", 0, "How much did Home Alone make in cinemas?", "US$", 484868382, "Worldwide, all releases since 1990.", "It cost just $18 million to make. Keep the change.", "Box Office Mojo", "https://www.boxofficemojo.com/title/tt0099785/"),
+Q("library", 2, "How many items are in the US Library of Congress?", "items", 178.2e6, "Books, maps, films, everything. 2023.", "The smallest book is 1/25 of an inch: \"Old King Cole\".", "Library of Congress", "https://www.loc.gov/about/general-information/"),
+// day 2
+Q("shark bites", 1, "How many people did sharks bite in 2025?", "people", 65, "Worldwide, unprovoked and confirmed.", "Nine were fatal. Some \"shark bites\" turn out to be other fish.", "Florida Museum", "https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/"),
+Q("github", 2, "How many developers are on GitHub?", "developers", 225e6, "GitHub's own count, 2026.", "They've made over 800 million projects.", "GitHub", "https://github.com/about"),
+Q("hubble", 2, "How many times has the Hubble telescope looked at space?", "observations", 1.7e6, "NASA says \"more than\", in 2026.", "Scientists got over 23,000 papers out of it.", "NASA", "https://science.nasa.gov/mission/hubble/overview/about-hubble/"),
+Q("blue whale", 1, "How heavy can a blue whale get?", "pounds", 330000, "The very biggest. A pound is 0.45 kg.", "Scientists read their age from layers of earwax.", "NOAA Fisheries", "https://www.fisheries.noaa.gov/species/blue-whale"),
+Q("headaches", 2, "How many people had a headache disorder in 2021?", "people", 3.1e9, "Migraines and the rest. A WHO estimate.", "That's about 40% of everyone.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"),
+Q("noodles", 0, "How many servings of instant noodles did we eat in 2025?", "servings", 123.4e9, "Whole world, estimated.", "China and Hong Kong slurped 43 billion of them.", "World Instant Noodles Association", "https://instantnoodles.org/en/noodles/demand/trivia/"),
+Q("eggs", 0, "How many tonnes of eggs did farm birds lay in 2024?", "tonnes", 100e6, "Whole world, all kinds of eggs.", "6 in every 100 tonnes didn't come from hens.", "UN FAO", "https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en"),
+// day 3
+Q("emojis", 0, "How many emojis are there?", "emojis", 3972, "All of them in 2026, with every skin tone and flag.", "2,430 are people and body parts.", "Unicode Consortium", "https://www.unicode.org/emoji/charts/emoji-counts.html"),
+Q("jurassic park", 0, "How much did the first Jurassic Park make in cinemas?", "US$", 1103142232, "Worldwide, all releases since 1993.", "63% of it came from outside the US and Canada.", "Box Office Mojo", "https://www.boxofficemojo.com/title/tt0107290/"),
+Q("wild pandas", 1, "How many giant pandas live in the wild?", "pandas", 1864, "The zoo says \"as few as\" this many.", "A newborn is 1/900th the size of its mum.", "Smithsonian's National Zoo", "https://nationalzoo.si.edu/animals/giant-panda"),
+Q("space dust", 1, "How many kilograms of space dust land on Earth every day?", "kg a day", 44000, "Bits of meteor, big and small.", "Earth has about 190 known impact craters.", "NASA", "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"),
+Q("anxiety", 2, "How many people live with an anxiety disorder?", "people", 470e6, "Worldwide, in 2023. A WHO estimate.", "Only 27.6% of those who need treatment get any.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"),
+Q("space junk", 2, "How many marble-to-fist-sized bits of junk orbit Earth?", "pieces", 1.5e6, "From 1 cm to 10 cm. A 2026 estimate.", "Count the crumbs too and add another 230 million.", "European Space Agency", "https://sdup.esoc.esa.int/discosweb/statistics/"),
+Q("garbage patch", 1, "How big is the Great Pacific Garbage Patch?", "square km", 1.6e6, "Estimated surface area.", "It holds an estimated 100,000 tonnes of plastic.", "The Ocean Cleanup", "https://theoceancleanup.com/great-pacific-garbage-patch/"),
+// day 4
+Q("t. rexes", 1, "How many T. rexes ever lived?", "T. rexes", 2.5e9, "In total, over the whole species. A rough 2021 estimate.", "One scientist nagged his colleagues about this for years.", "UC Berkeley", "https://news.berkeley.edu/2021/04/15/how-many-t-rexes-were-there-billions/"),
+Q("neptune year", 1, "How many days is one year on Neptune?", "Earth days", 60190, "Earth days for one trip round the Sun.", "That's 165 years. Happy first birthday, nobody.", "NASA", "https://science.nasa.gov/neptune/neptune-facts/"),
+Q("wasted meals", 0, "How many meals does the world throw away every day?", "meals a day", 1e9, "Food wasted, counted as meals. 2024 UN report.", "Lost and wasted food makes up to 10% of greenhouse gases.", "UN World Food Programme", "https://www.wfp.org/stories/5-facts-about-food-waste-and-hunger"),
+Q("open fires", 2, "How many people cook on open fires or smoky stoves?", "people", 2.1e9, "Worldwide. A 2025 figure.", "The smoke killed about 2.9 million people in 2021.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"),
+Q("free books", 2, "How many free ebooks does Project Gutenberg have?", "ebooks", 79824, "Counted on 26 December 2026.", "All free. Your unread pile just got bigger.", "Project Gutenberg", "https://www.gutenberg.org/"),
+Q("right whales", 1, "How many North Atlantic right whales are left?", "whales", 382, "Alive at the start of 2025, give or take 11.", "Only about a third of their deaths are ever noticed.", "NOAA Fisheries", "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"),
+Q("titanic", 0, "How much has Titanic made in cinemas?", "US$", 2264812968, "Worldwide since 1997, re-releases included.", "Ne Zha 2 sailed past it by about $6 million.", "Box Office Mojo", "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW"),
+// day 5
+Q("moon rocks", 2, "How many kilos of Moon did astronauts bring home?", "kg", 382, "From all six Apollo landings.", "The dust has bits of sunshine trapped in it.", "NASA", "https://curator.jsc.nasa.gov/lunar/"),
+Q("wii", 0, "How many Wii consoles did Nintendo sell?", "consoles", 101.63e6, "Worldwide, all time.", "They came with 921.85 million games between them.", "Nintendo", "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
+Q("eurovision", 0, "How many people did Eurovision 2026 reach on TV?", "people", 132e6, "Across 35 TV markets.", "In Finland, 92.8% of people watching TV had the final on.", "European Broadcasting Union", "https://www.ebu.ch/news/2026/06/bangaranga-70th-eurovision-song-contest-huge-hit-with-young-audiences-as-world-s-largest-live-music-event-celebrates-seven-decad"),
+Q("wikipedia edits", 2, "How many times has English Wikipedia been edited?", "edits", 1388607307, "Ever, up to 26 December 2026.", "All that typing made 7.28 million articles.", "Wikipedia's live counter", "https://en.wikipedia.org/wiki/Special:Statistics"),
+Q("airport crowds", 2, "How many passengers used the world's airports in 2025?", "passengers", 9.8e9, "One flight counts twice: take-off and landing.", "Guangzhou went from 57th busiest in 2022 to 9th.", "Airports Council International", "https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
+Q("milky way", 1, "How many stars are in our galaxy?", "stars", 100e9, "The Milky Way. A rough estimate.", "The whole universe may have up to a million billion billion.", "European Space Agency", "https://www.esa.int/Science_Exploration/Space_Science/Herschel/How_many_stars_are_there_in_the_Universe"),
+Q("gut worms", 1, "How many people have worms in their gut?", "people", 1.5e9, "A WHO estimate from 2023.", "The worms can lay thousands of eggs a day.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"),
+// day 6
+Q("humans ever", 2, "How many humans have ever been born?", "humans", 117e9, "Everyone, ever, including you. A 2022 estimate.", "The sums start with just two people.", "Population Reference Bureau", "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/"),
+Q("blood donations", 2, "How many times did people give blood in 2023?", "donations", 120.4e6, "Donations collected worldwide.", "36% came from rich countries, with 15% of the people.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/blood-safety-and-availability"),
+Q("steam", 2, "How many people were on Steam at once on 26 December 2026?", "people", 41.5e6, "The peak shown that day.", "About 1.4 million of them were in Counter-Strike 2.", "Steam charts (live)", "https://store.steampowered.com/charts/"),
+Q("saturn's moons", 1, "How many moons does Saturn have?", "moons", 293, "Confirmed by August 2026.", "Greedy. We manage on one.", "NASA", "https://science.nasa.gov/saturn/moons/"),
+Q("banana types", 0, "How many varieties of banana exist?", "varieties", 1000, "The UN says \"more than\" this many.", "You've probably only ever eaten one: the Cavendish.", "UN FAO", "https://www.fao.org/markets-and-trade/commodities/bananas/en"),
+Q("switch 2", 0, "How many Switch 2 consoles have been sold?", "consoles", 26.35e6, "Since launch, to September 2026.", "Their owners bought 73.21 million games.", "Nintendo", "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
+Q("fossil co2", 1, "How many tonnes of fossil CO₂ will we emit in 2026?", "tonnes", 38.2e9, "A forecast. Coal, oil, gas and cement.", "India's are set to rise 4.4%, while the total dips 0.4%.", "Global Carbon Budget", "https://globalcarbonbudget.org/gcb-2026/the-global-carbon-budget-faqs-2026/"),
+// day 7
+Q("trees", 1, "How many trees are there on Earth?", "trees", 3.04e12, "A 2015 estimate from satellites and forest counts.", "There were almost twice as many before humans.", "Yale University", "https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them"),
+Q("endgame", 0, "How much did Avengers: Endgame make in cinemas?", "US$", 2942779953, "Worldwide, all releases.", "It beats the first Avatar by less than 1%.", "Box Office Mojo", "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW"),
+Q("reading", 2, "How many adults can't read or write?", "adults", 739e6, "Worldwide. UNESCO's 2025 figure.", "It's never too late: Gogo from Kenya is called the world's oldest primary pupil.", "UN UNESCO", "https://www.unesco.org/en/literacy"),
+Q("itchy fungus", 2, "How many people have a fungal skin infection right now?", "people", 650e6, "Ringworm and friends. The WHO says \"more than\".", "In some countries, a quarter of under-10s get it on the scalp.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)"),
+Q("mario kart 8", 0, "How many copies of Mario Kart 8 Deluxe have been sold?", "copies", 72e6, "Since launch, to September 2026.", "That's a lot of friendships ended by a blue shell.", "Nintendo", "https://www.nintendo.co.jp/ir/en/finance/software/switch.html"),
+Q("fastest probe", 1, "How fast is our fastest spacecraft?", "km/h", 700000, "Parker Solar Probe, at its closest to the Sun.", "Its shield handles about 1,370 °C.", "NASA", "https://science.nasa.gov/mission/parker-solar-probe/"),
+Q("dodgy food", 2, "How many people get sick from bad food each year?", "people a year", 866e6, "Worldwide. A 2026 WHO estimate.", "That's almost 1 in 9 of us.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/food-safety"),
+// day 8
+Q("gold", 2, "How many tonnes of gold have ever been mined?", "tonnes", 222600, "In all of history, to 2026.", "It would all fit in a cube 23 metres wide.", "World Gold Council", "https://www.gold.org/goldhub/data/how-much-gold"),
+Q("meteorites", 1, "How many meteorites have people found?", "meteorites", 50000, "NASA says \"more than\" this many.", "About 44 tonnes of space rock falls on us every day.", "NASA", "https://science.nasa.gov/solar-system/meteors-meteorites/facts/"),
+Q("fish farming", 1, "How many tonnes of fish and shellfish did we farm in 2024?", "tonnes", 103e6, "Farmed water animals only. No wild catch.", "It was the first year farms topped 100 million tonnes.", "UN FAO", "https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en"),
+Q("blurry eyes", 2, "How many people can't see clearly?", "people", 2.2e9, "Near or far. The WHO says \"at least\".", "It costs the world about $411 billion a year.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment"),
+Q("youtube shorts", 0, "How many YouTube Shorts are watched in a day?", "views a day", 200e9, "Average daily views, from YouTube in 2026.", "And you said \"just one more\".", "YouTube", "https://blog.youtube/press/"),
+Q("robots", 2, "How many factory robots were installed in 2025?", "robots", 603000, "New ones that year, worldwide.", "Asia got 76% of them.", "International Federation of Robotics", "https://ifr.org/worldrobotics/report-2026"),
+Q("spider-man", 0, "How much has Spider-Man: Brand New Day made in cinemas?", "US$", 2541099782, "Worldwide, to 26 December 2026.", "It's already the third-biggest film of all time.", "Box Office Mojo", "https://www.boxofficemojo.com/chart/top_lifetime_gross/?area=XWW"),
+// day 9
+Q("mountain gorillas", 1, "How many mountain gorillas are left?", "gorillas", 1063, "In the wild. Latest count, still current in 2025.", "Counters tell them apart by the DNA in their poo.", "WWF", "https://www.wwf.org.uk/node/50536"),
+Q("moon distance", 1, "How far away is the Moon?", "km", 384400, "On average, in kilometres.", "You could line up 30 Earths in the gap.", "NASA", "https://science.nasa.gov/moon/facts/"),
+Q("giant pizza", 0, "How many pepperoni slices were on the biggest pizza ever made?", "slices", 630496, "Los Angeles, January 2023. Roughly counted.", "It used 6,193 kg of dough and covered 1,297 square metres.", "Guinness World Records", "https://www.guinnessworldrecords.com/world-records/largest-pizza"),
+Q("bananas", 0, "How many tonnes of Cavendish bananas grow in a year?", "tonnes a year", 50e6, "The normal yellow kind. Worldwide estimate.", "A fungus that kills them has reached 21 countries.", "UN FAO", "https://www.fao.org/markets-and-trade/commodities/bananas/en"),
+Q("cold sores", 2, "How many people under 50 carry the cold sore virus?", "people", 3.8e9, "Herpes type 1, worldwide.", "That's 64% of everyone under 50.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/herpes-simplex-virus"),
+Q("rocket launches", 2, "How many rockets have reached space since 1957?", "launches", 7420, "Successful launches, to November 2026.", "They carried about 28,840 satellites.", "European Space Agency", "https://sdup.esoc.esa.int/discosweb/statistics/"),
+Q("spotify", 0, "How many people use Spotify in a month?", "users", 788e6, "Free and paid, July to September 2026.", "306 million of them pay for Premium.", "Spotify", "https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/"),
+// day 10
+Q("open-air pooping", 1, "How many people still poop outdoors?", "people", 354e6, "People with no toilet to use, in 2024.", "3.4 billion people lacked safely managed toilets that year.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/sanitation"),
+Q("eras tour", 0, "How many tickets did Taylor Swift's Eras Tour sell?", "tickets", 10.055e6, "All of 2023 and 2024. Pollstar's estimate.", "149 shows, with an average crowd of about 67,000.", "Pollstar", "https://news.pollstar.com/2024/12/09/taylor-swifts-eras-tour-sets-all-time-touring-record-breaking-2b/"),
+Q("particle laps", 2, "How many laps a second do particles do at CERN?", "laps a second", 11245, "Round the Large Hadron Collider's 27 km ring.", "The ring has 9,593 magnets.", "CERN", "https://home.cern/science/accelerators/large-hadron-collider/"),
+Q("switch", 2, "How many original Nintendo Switch consoles were sold?", "consoles", 157.2e6, "Worldwide, to September 2026. Not Switch 2.", "It beat the Nintendo DS by about 3 million.", "Nintendo", "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
+Q("barbie", 0, "How much did the Barbie movie make in cinemas?", "US$", 1447138421, "Worldwide. It came out in 2023.", "It cost $128 million to make. Pink isn't cheap.", "Box Office Mojo", "https://www.boxofficemojo.com/title/tt1517268/"),
+Q("space station", 2, "How heavy is the International Space Station?", "kg", 419725, "In kilograms.", "It flies as far as the Moon and back every day.", "NASA", "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"),
+Q("ocean plastic", 1, "How many bits of plastic are in the Great Pacific Garbage Patch?", "pieces", 1.8e12, "An estimate for the whole patch.", "At the surface there's 180 times more plastic than food.", "The Ocean Cleanup", "https://theoceancleanup.com/great-pacific-garbage-patch/"),
+// day 11
+Q("earths in the sun", 1, "How many Earths would fit inside the Sun?", "Earths", 1.3e6, "By volume, all squished in.", "By weight, it takes 330,000 Earths to match it.", "NASA", "https://science.nasa.gov/sun/facts/"),
+Q("satellites", 2, "How many working satellites are up there?", "satellites", 15700, "Still switched on in November 2026.", "About 4,000 dead ones are drifting next to them.", "European Space Agency", "https://sdup.esoc.esa.int/discosweb/statistics/"),
+Q("deepest sea", 1, "How deep is the deepest part of the ocean?", "metres", 10935, "Challenger Deep in the Pacific.", "HMS Challenger's crew first measured the trench in 1875.", "NOAA", "https://oceanservice.noaa.gov/facts/oceandepth.html"),
+Q("kpop", 0, "How many views did KPop Demon Hunters get in 91 days on Netflix?", "views", 325.1e6, "Netflix's count: hours watched divided by running time.", "Red Notice, now the No. 2 film, managed 230.9 million.", "Netflix Top 10", "https://www.netflix.com/tudum/top10/most-popular"),
+Q("roblox", 2, "How many people play Roblox on an average day?", "players a day", 138e6, "July to September 2026.", "They played for 34 billion hours in those three months.", "Roblox", "https://ir.roblox.com/"),
+Q("broadway", 0, "How many Broadway tickets were used in the 2025–26 season?", "seats filled", 14.58e6, "Attendance at all shows in New York.", "Only 35 new shows opened all season.", "The Broadway League", "https://www.broadwayleague.com/research/statistics-broadway-nyc/"),
+Q("sti", 2, "How many curable STIs do people catch every day?", "infections a day", 1e6, "Worldwide. The WHO says \"more than\".", "That's about 12 every second.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)"),
+// day 12
+Q("google searches", 2, "How many Google searches happen in a year?", "searches a year", 5e12, "Google says \"more than\" this, in 2025.", "People also watch a billion hours of YouTube on TVs each day.", "Google", "https://blog.google/products/ads-commerce/ai-personalization-and-the-future-of-shopping/"),
+Q("average sea", 1, "How deep is the ocean on average?", "metres", 3682, "The average for the whole planet.", "About 97% of Earth's water is in it.", "NOAA", "https://oceanservice.noaa.gov/facts/oceandepth.html"),
+Q("malaria", 2, "How many people caught malaria in 2025?", "cases", 287e6, "Estimated cases, in 80 countries.", "47 countries have been declared malaria-free.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/malaria"),
+Q("chess.com", 2, "How many members does Chess.com have?", "members", 313355049, "All accounts, on 26 December 2026.", "They play over ten million games a day.", "Chess.com", "https://www.chess.com/members"),
+Q("milk", 0, "How many tonnes of milk did the world produce in 2024?", "tonnes", 985e6, "All animals, not just cows.", "Cows made 81% of it.", "UN FAO", "https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en"),
+Q("voyager 1", 1, "How far from Earth is the Voyager 1 spacecraft?", "km", 25.9e9, "In November 2026. Nothing we've made is farther.", "It hit one full light-day from Earth that month.", "NASA", "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/"),
+Q("music money", 0, "How much money did recorded music make in 2025?", "US$", 31.7e9, "Streams, records and licences worldwide. No concerts.", "Streaming brought in 69.6% of it.", "IFPI", "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/"),
+// day 13
+Q("snake bites", 1, "How many people get bitten by a snake each year?", "people a year", 5.4e6, "Worldwide, by any snake. A WHO estimate.", "Between 81,410 and 137,880 of them die.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"),
+Q("atlanta airport", 2, "How many passengers used the world's busiest airport in 2025?", "passengers", 106302208, "Atlanta, USA.", "Traffic fell 1.6% and it still came first.", "Airports Council International", "https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
+Q("tobacco", 2, "How many people use tobacco?", "people", 1.2e9, "Smoked, chewed or sniffed. A 2026 figure.", "About 1 in 10 cigarettes is sold illegally.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/tobacco"),
+Q("sun distance", 1, "How far away is the Sun?", "km", 150e6, "On average, in kilometres.", "NASA thinks three trillion comets may orbit out there.", "NASA", "https://science.nasa.gov/sun/facts/"),
+Q("animal crossing", 0, "How many copies of Animal Crossing: New Horizons have been sold?", "copies", 50.63e6, "Since launch, to September 2026.", "Tom Nook has never looked so rich.", "Nintendo", "https://www.nintendo.co.jp/ir/en/finance/software/switch.html"),
+Q("internet users", 2, "How many people use the internet?", "people", 6.3e9, "A 2026 estimate.", "In poor countries it's only 32% of people.", "UN ITU", "https://www.itu.int/en/ITU-D/Statistics/pages/facts/default.aspx"),
+Q("meat", 0, "How many tonnes of meat did the world produce in 2024?", "tonnes", 374e6, "Chicken, pork, beef and the rest.", "Chicken, pork and beef are the top three.", "UN FAO", "https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en"),
+// day 14
+Q("lost containers", 2, "How many shipping containers fell into the sea in 2025?", "containers", 1478, "Worldwide, estimated by the shipping industry.", "One sinking ship took 640 of them with it.", "World Shipping Council", "https://www.worldshipping.org/news/world-shipping-council-releases-containers-lost-at-sea-report-2026-update"),
+Q("e-waste", 2, "How many tonnes of electronics did we throw away in 2022?", "tonnes", 62e6, "Old phones, fridges, toasters, everything.", "Only 22.3% was recorded as recycled.", "UN ITU", "https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx"),
+Q("alien planets", 1, "How many planets have we found around other stars?", "planets", 6488, "Confirmed by the end of 2026.", "Two new ones are Jupiter-sized and as light as cotton candy.", "NASA Exoplanet Archive", "https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html"),
+Q("sun's core", 1, "How hot is the middle of the Sun?", "°C", 15e6, "Its core, in degrees Celsius.", "That's 27 million in Fahrenheit. Wear a hat.", "NASA", "https://science.nasa.gov/sun/facts/"),
+Q("wednesday", 0, "How many views does Wednesday season 1 have on Netflix?", "views", 252.1e6, "Netflix's all-time list, December 2026.", "Adolescence, with four episodes, has 142.6 million.", "Netflix Top 10", "https://www.netflix.com/tudum/top10/most-popular/tv"),
+Q("rabies jabs", 2, "How many people get a rabies vaccine each year?", "people a year", 29e6, "The WHO says \"over\" this many.", "Dogs cause 99% of human rabies cases.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/rabies"),
+Q("gta v", 0, "How many copies of GTA V have been sold?", "copies", 230e6, "Shipped to shops and stores, to June 2026.", "The whole series is at almost 475 million.", "Game Developer, from Take-Two", "https://www.gamedeveloper.com/business/gta-v-surpasses-230-million-sales-months-before-gta-vi-touches-down"),
+// day 15
+Q("baby shark", 0, "How many YouTube views does Baby Shark have?", "views", 16643177027, "The Baby Shark Dance video, February 2026.", "The girl singing it was 10 years old.", "Guinness World Records", "https://www.guinnessworldrecords.com/world-records/95003-most-viewed-video-online"),
+Q("loud music", 2, "How many young adults risk hearing loss from loud music?", "young adults", 1e9, "The WHO says \"over\" this many.", "Turn it down a bit. No, more.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"),
+Q("ne zha 2", 0, "How much did the film Ne Zha 2 make in cinemas?", "US$", 2270700370, "Worldwide. It came out in 2025.", "99% of it came from outside the US and Canada.", "Box Office Mojo", "https://www.boxofficemojo.com/year/world/2025"),
+Q("deforestation", 1, "How many hectares of forest do we clear each year?", "hectares a year", 10.9e6, "Average for 2015–2025. A hectare is 100 m by 100 m.", "In the 1990s it was 17.6 million a year.", "UN FAO", "https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en"),
+Q("scabies", 2, "How many people have scabies mites right now?", "people", 200e6, "Itchy bugs in the skin. The WHO says \"at least\".", "Most people with it carry 10 to 15 mites.", "UN WHO", "https://www.who.int/news-room/fact-sheets/detail/scabies"),
+Q("turtle dive", 1, "How deep can a leatherback turtle dive?", "feet", 4000, "Roughly, in feet. A foot is 30 cm.", "Some swim 3,700 miles each way when they migrate.", "NOAA Fisheries", "https://www.fisheries.noaa.gov/species/leatherback-turtle"),
+Q("smartphones", 2, "How many smartphones shipped in July to September 2026?", "phones", 258.1e6, "Worldwide, in just those three months.", "That was 21.2% down, the steepest drop on record.", "IDC", "https://www.idc.com/promo/smartphone-market-share"),
+];
+const dailyQs = day => { const at = (day-1) % Math.floor(POOL.length/7) * 7; return POOL.slice(at, at+7); };
+// 100 for spot on, 0 for ten times out.
+const points = (g,a) => { const d = Math.abs(Math.log10(g/a)); return d < .009 ? 100 : Math.round(100*Math.max(0, 1-d)); };
+const TIERS = [[1.1,"Dead centre","🎯","lime"],[1.35,"So close","🔥","amber"],[2,"In the park","👌","sky"],[5,"Outfield","🧢","cream"],[Infinity,"Left the city","🚀","pink"]];
+const tierOf = r => TIERS.find(t => r <= t[0]);
 const RANKS = [[450,"Human measuring tape"],[375,"Stadium oracle"],[300,"Seriously sharp"],[200,"Solid swing"],[100,"Running on vibes"],[0,"Lovably lost"]];
 const PERSONAS = {
   "The Sniper":"You barely miss. It's a little unsettling.",
@@ -328,15 +269,13 @@ const PERSONAS = {
   "The Steady Arm":"No drama, no disasters. Every team needs one of you."
 };
 /*END DATA*/
-const TIERS = [[1.1,"Dead centre","🎯","lime"],[1.35,"So close","🔥","amber"],[2,"In the park","👌","sky"],[5,"Outfield","🧢","cream"],[Infinity,"Left the city","🚀","pink"]];
 const SITE = window.BALLPARK_SITE ?? "https://fractalsaurabh0710.github.io/ballpark/";
+const TODAY = window.BALLPARK_TODAY ?? dailyQs(DAY);
 const HUMANS = 8.3e9;  // from ITU: 6.3 billion people online is 76% of the world
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* rules */
 const off = (g,a) => Math.max(g/a, a/g);
-const points = (g,a) => { const d = Math.abs(Math.log10(g/a)); return d < .009 ? 100 : Math.round(100*Math.max(0, 1-d)); };
-const tierOf = r => TIERS.find(t => r <= t[0]);
 // Slider limits in log10, plus a start value 6x to 40x away from the answer.
 function makeRange(a){
   for(;;){
@@ -362,7 +301,7 @@ const unitOf = q => q.unit === "US$" ? "US dollars" : q.unit;
 // The live hint that makes a huge number something you can reason about.
 function each(n, q){
   const x = n/HUMANS, neat = v => v < 10 ? Number(v.toPrecision(2)) : fmt(v, 2);
-  if(q.unit === "kg") return "";
+  if(/^(kg|km|km\/h|metres|feet|pounds|°C|square km|moons|Earths|Earth days|laps|varieties|planets)/.test(q.unit)) return "";
   if(x > 1.05 && /^(people|adults|users|members)$/.test(q.unit)) return "That's more people than exist";
   if(cash(q)) return x < 1 ? `${Math.max(1,Math.round(x*100))} cent${x<.015?"":"s"} per human` : `$${neat(x)} per human`;
   if(q.unit.startsWith("tonnes")) return x*1000 < 1 ? `${neat(x*1e6)} grams per human` : `${neat(x*1000)} kg per human`;
@@ -370,10 +309,10 @@ function each(n, q){
 }
 
 /* storage */
-const mem = {};
+const mem = window.BALLPARK_SAVED ?? {};  // Reddit keeps progress on the account, not the phone
 const store = {
-  get(k){ try{ return localStorage.getItem("ballpark."+k) ?? mem[k]; }catch{ return mem[k]; } },
-  set(k,v){ mem[k] = String(v); try{ localStorage.setItem("ballpark."+k, v); }catch{} }
+  get(k){ try{ return mem[k] ?? localStorage.getItem("ballpark."+k); }catch{ return mem[k]; } },
+  set(k,v){ mem[k] = String(v); window.onSave?.(k,mem[k]); try{ localStorage.setItem("ballpark."+k, v); }catch{} }
 };
 const saved = () => { try{ const d = JSON.parse(store.get("daily2")); return d && d.day === DAY ? d : null; }catch{ return null; } };
 // Days played in a row, counting today or yesterday as still alive.
@@ -534,7 +473,7 @@ function drawFx(dt){
 }
 function burst(x, y, n, power=420, g=620){
   if(calm) return;
-  for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = power*(.25+Math.random()*.75); bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-power*.55,g,a:a,s:(Math.random()-.5)*14,w:5+Math.random()*6,c:PARTY[i%5],life:1.4+Math.random()*1.3}); }
+  for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = power*(.25+Math.random()*.75); bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-power*.55,g,a:a,s:(Math.random()-.5)*14,w:5+Math.random()*6,c:PARTY[i%5],life:.9+Math.random()*.9}); }
 }
 let before = 0;
 function tick(now){
@@ -585,7 +524,7 @@ function home(){
   ball = null; world.others = []; world.fillTo = .62;
   const line = done ? `You scored ${d.total} out of 700. A new seven lands in ${nextIn()}.`
     : d ? `You're ${d.marks.length} down, ${7-d.marks.length} to go. The crowd waited for you.`
-    : `First up: ${dailyQs(DAY)[0].question}`;
+    : `First up: ${TODAY[0].question}`;
   show(`<div class="top"><span></span>${soundBtn()}</div>
   <h1>Ballpark</h1>
   <p class="rule">Guess close. Fill the stadium.</p>
@@ -596,15 +535,16 @@ function home(){
     <span>${store.get("best"+i)!=null ? `Best ${store.get("best"+i)}` : "5 throws"}</span></button>`).join("")}`,"home");
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => start(+b.dataset.g));
   $("#daily").onclick = () => start("daily");
+  window.onHome?.($(".daily"), n => world.fillTo = n);  // Reddit adds the community's stadium and leaderboard
 }
 // Five from the theme, ones you haven't seen first.
 function deal(g){
-  const seen = String(store.get("seen")||"").split("|"), mix = GAMES[g].qs.map(q => [q, Math.random() + (seen.includes(q.id) ? 1 : 0)]);
+  const seen = String(store.get("seen")||"").split("|"), mix = POOL.filter(q => q.g===g).map(q => [q, Math.random() + (seen.includes(q.id) ? 1 : 0)]);
   return mix.sort((a,b) => a[1]-b[1]).slice(0,5).map(x => x[0]);
 }
 function start(g){
   const daily = g === "daily", d = daily && saved();
-  S = {g, i:0, total:0, streak:0, marks:[], logs:[], name:daily ? "Daily seven #"+DAY : GAMES[g].name, qs:daily ? dailyQs(DAY) : deal(g)};
+  S = {g, i:0, total:0, streak:0, marks:[], logs:[], name:daily ? "Daily seven #"+DAY : GAMES[g].name, qs:daily ? TODAY : deal(g)};
   tone(520,0,.1); tone(780,.08,.14);
   if(d){ Object.assign(S, {i:d.marks.length, total:d.total, streak:d.streak, marks:d.marks, logs:d.logs}); if(S.i === 7) return finish(); }
   question();
@@ -703,7 +643,11 @@ function reveal(q, guess, from){
   $("#next").onclick = () => { if(last) finish(); else { S.i++; question(); } };
   throwBall(from, signed, S.i);
   const here = $("#real");
+  // Reported straight away (players may tap on before it lands), shown once the ball is down.
+  let landed; const down = new Promise(r => landed = r);
+  window.onGuess?.(q, signed, (line, others) => down.then(() => { if(here.isConnected){ $("#vs").textContent = line; world.others = others.map((d,i) => spot(d,i+50)); } }), guess, S.g === "daily");
   setTimeout(() => {
+    landed();
     if(!here.isConnected) return;  // they already moved on
     app.className = "landed"; $("#next").focus({preventScroll:true}); $("#score").textContent = S.total; world.fillTo = fillFor(); world.hit = signed>.699 ? -9 : world.t;
     document.getElementById("say").textContent = `${tier[1]}. ${pts} points. The answer is ${cash(q)}${fmt(q.answer,4)} ${unitOf(q)}. ${miss}`;
@@ -716,7 +660,6 @@ function reveal(q, guess, from){
     if(!calm){ const t0 = performance.now(), roll = now => { const p = Math.min(1,(now-t0)/650); if(!here.isConnected) return;
       here.textContent = p<1 ? cash(q)+parts(q.answer*(.2+.8*(1-Math.pow(1-p,3))),3)[0] : num; if(p<1) requestAnimationFrame(roll); }; if(!word) requestAnimationFrame(roll); }
     // Reddit fills this in with how everyone else did
-    window.onGuess?.(q, signed, (line, others) => { if(here.isConnected){ $("#vs").textContent = line; world.others = others.map((d,i) => spot(d,i+50)); } });
   }, calm ? 0 : FLIGHT*1000);
 }
 
