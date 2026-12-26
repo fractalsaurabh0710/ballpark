@@ -2,192 +2,338 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b0b3f">
-<meta name="description" content="How many emojis exist? How many people got bitten by snakes? Guess big, land close.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12062e">
+<meta name="description" content="How many ants are there? How many people got bitten by a shark? Guess the number, throw the ball, fill the stadium.">
 <meta property="og:title" content="Ballpark: guess big, land close">
 <meta property="og:description" content="Wild real-world numbers. 25 seconds each. How close can you get?">
 <meta property="og:url" content="https://fractalsaurabh0710.github.io/ballpark/">
 <meta property="og:type" content="website">
 <title>Ballpark: guess big, land close</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ff4fa3'/><circle cx='50' cy='50' r='30' fill='%23fff3da'/><circle cx='50' cy='50' r='15' fill='%23ffb52e'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1b0b3f;--card:#2b1761;--line:#4b328f;--cream:#fff3da;--lime:#c8ff3e;--pink:#ff4fa3;--sky:#5cd6ff;--amber:#ffb52e;--ink:#1b0b3f;--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{--bg:#12062e;--card:#24104f;--line:#54379f;--cream:#fff3da;--lime:#c8ff3e;--pink:#ff4fa3;--sky:#5cd6ff;--amber:#ffb52e;--ink:#1b0b3f;--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--cream);background:var(--bg);min-height:100dvh;line-height:1.4;
- /* two floodlights and the glow off the pitch */
- background-image:conic-gradient(from 135deg at 4% -2%,transparent 0 3%,#fff3da1c 9%,transparent 15%),conic-gradient(from 165deg at 96% -2%,transparent 0 3%,#fff3da1c 9%,transparent 15%),radial-gradient(120% 45% at 50% 108%,#2f8f6a55,transparent 70%);background-attachment:fixed}
-main{max-width:480px;margin:auto;padding:14px 16px 32px}
-button{font:inherit;color:var(--ink);cursor:pointer;border:0}
-:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
-.btn{display:block;width:100%;min-height:56px;padding:12px 18px;border-radius:18px;background:var(--c,var(--lime));font-weight:800;font-size:1.2rem;box-shadow:0 6px 0 color-mix(in srgb,var(--c,var(--lime)) 55%,#000);transition:transform .08s,box-shadow .08s;margin-top:14px}
-.btn:active,.game:active{transform:translateY(5px);box-shadow:0 1px 0 color-mix(in srgb,var(--c,var(--lime)) 55%,#000)}
-.ghost{--c:var(--cream)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;font-weight:700}
-.chip{background:var(--card);color:var(--cream);border-radius:99px;min-height:40px;min-width:44px;padding:6px 14px;font-weight:700;white-space:nowrap}
-h1{font-size:clamp(3.6rem,21vw,6rem);font-stretch:75%;font-weight:800;line-height:.9;letter-spacing:-.02em;margin:18px 0 10px;text-align:center}
-h2{font-size:1.45rem;line-height:1.2;font-weight:700;margin:14px 0 6px;text-wrap:balance}
-.lede{text-align:center;font-size:1.15rem;margin-bottom:26px}
-.game{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;width:100%;text-align:left;border-radius:22px;padding:16px;margin-bottom:18px;background:var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#000)}
-.game i{grid-row:span 3;font-style:normal;font-size:2.6rem}
-.game b{font-size:1.3rem;line-height:1.15}
-.game span{font-size:.95rem}
-.muted{opacity:.78;font-size:.95rem}
-.bar{height:12px;background:var(--card);border-radius:9px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--lime);transform-origin:left}
-.bar.hot i{background:var(--pink)}
-.big{font-size:clamp(3.6rem,22vw,6.4rem);font-weight:800;font-stretch:75%;line-height:1;text-align:center;font-variant-numeric:tabular-nums;color:var(--lime);white-space:nowrap}
-.unit{text-align:center;font-size:1.1rem;font-weight:700}
-.board{background:var(--card);border-radius:26px;padding:18px 8px 14px;margin-top:14px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:pointer;margin-top:14px;touch-action:none}
-input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--sky),var(--pink),var(--amber))}
-input[type=range]::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--sky),var(--pink),var(--amber))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-14px;border-radius:50%;background:var(--cream);border:8px solid var(--lime);box-shadow:0 4px 0 #0006}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--cream);border:8px solid var(--lime)}
-.nudges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.nudges .btn{font-size:1.05rem;padding:8px 0;min-height:48px;margin-top:6px}
-svg.target{display:block;width:min(240px,72vw);margin:8px auto 0;overflow:visible}
-.ball{animation:drop .65s var(--spring) both}
-@keyframes drop{from{transform:translateY(-260px) scale(1.8);opacity:0}30%{opacity:1}}
-.tier{text-align:center;font-size:1.7rem;font-weight:800;line-height:1.1;margin:8px 0;animation:pop .5s .3s var(--spring) both}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
+html{background:var(--bg)}html,body{overflow-x:clip}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--cream);line-height:1.35;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:5}
+main{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100dvh;max-width:480px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+button{font:inherit;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn{--d:color-mix(in srgb,var(--c,var(--lime)) 50%,#12062e);display:block;width:100%;min-height:58px;padding:10px 18px;border-radius:18px;background:var(--c,var(--lime));font-weight:800;font-size:1.35rem;box-shadow:0 6px 0 var(--d);transition:transform .08s,box-shadow .08s;margin-bottom:6px}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d)}
+.quiet{--c:#54379f;color:var(--cream);font-size:1.05rem;min-height:50px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;font-weight:700}
+.ic{width:44px;height:44px;border-radius:50%;background:#24104fd9;display:grid;place-items:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.score{font-size:1.5rem;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#54379f}
+.dots .on{background:var(--cream)}.dots .hit{background:var(--lime)}.dots .ok{background:var(--sky)}.dots .bad{background:var(--pink)}
+.stage{flex:1;min-height:150px;position:relative}
+
+/* home */
+h1{font-size:min(26vw,126px);font-stretch:75%;font-weight:800;line-height:.78;letter-spacing:-.01em;text-align:center;color:var(--cream);text-shadow:0 .035em 0 var(--pink),0 .07em 0 #7a1f63;padding-bottom:.12em}
+.home .stage{min-height:178px}
+.rule{text-align:center;font-size:1.2rem;font-weight:600;margin-top:2px}
+.daily{display:block;width:100%;text-align:left;background:var(--card);color:var(--cream);border-radius:26px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:0 0 0 3px var(--lime)}
+.daily b{display:flex;justify-content:space-between;align-items:baseline;font-size:1.45rem;font-weight:800;line-height:1.1}
+.daily small{font-size:1rem;font-weight:700;color:var(--lime)}
+.daily p{margin:5px 0 12px;font-size:1.02rem}
+.daily .btn{color:var(--ink);margin:0;text-align:center;display:grid;place-items:center;min-height:54px}
+.daily:active .btn{transform:translateY(5px);box-shadow:0 1px 0 var(--d)}
+.game{position:relative;display:grid;grid-template-columns:62px 1fr auto;align-items:center;width:100%;min-height:62px;text-align:left;margin-bottom:12px;filter:drop-shadow(0 5px 0 color-mix(in srgb,var(--c) 50%,#12062e));transition:transform .08s,filter .08s}
+.game:active{transform:translateY(4px);filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--c) 50%,#12062e))}
+/* a ticket: punched at the fold, perforated down it */
+.game::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;background:repeating-linear-gradient(#1b0b3f66 0 4px,transparent 4px 9px) 68px 0/2px 100% no-repeat,var(--c);-webkit-mask:radial-gradient(circle 8px at 69px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 69px 100%,transparent 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at 69px 0,transparent 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 69px 100%,transparent 97%,#000) bottom/100% 51% no-repeat}
+.game svg{width:42px;height:42px;margin-left:13px}
+.game b{font-size:1.16rem;font-weight:800;line-height:1.1;padding-left:20px}
+.game span{padding:0 16px 0 8px;font-weight:700;font-size:.95rem;text-align:right;line-height:1.1}
+
+/* the jumbotron */
+.jumbo{position:relative;background:var(--card);border-radius:22px;padding:14px 16px 12px;margin-top:16px;box-shadow:0 0 0 3px var(--line),0 9px 0 -1px #0c0322}
+.jumbo::before{content:"";position:absolute;left:17%;right:17%;top:-90px;height:87px;border:solid var(--line);border-width:0 4px;z-index:-1}
+#q{margin:4px 0 14px}
+h2{font-size:1.42rem;line-height:1.14;font-weight:800;text-wrap:balance}
+.counts{font-size:.95rem;margin-top:6px;color:#d9c8f2}
+.bulbs{display:flex;justify-content:space-between;margin-top:11px}
+.bulbs i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px var(--amber);transition:background .2s,box-shadow .2s}
+.bulbs i.off{background:#3d2478;box-shadow:none}
+.bulbs.hot i:not(.off){background:var(--pink);box-shadow:0 0 9px var(--pink)}
+
+/* the throwing deck */
+.deck{background:var(--card);border-radius:26px;padding:12px 14px 12px;box-shadow:0 0 0 3px var(--line)}
+.dial{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;gap:4px}
+.dial div{display:grid;gap:7px}
+.dial button{min-height:44px;border-radius:13px;background:#54379f;color:var(--cream);font-weight:800;font-size:1.02rem;box-shadow:0 4px 0 #35207a}
+.dial button:active{transform:translateY(3px);box-shadow:0 1px 0 #35207a}
+.dial p{text-align:center;min-width:0}
+.big{display:block;font-size:min(20vw,5.6rem);font-stretch:75%;line-height:.88;color:var(--lime);white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big.long{font-size:min(15.5vw,4.4rem);line-height:1.13}
+.unit{display:block;font-size:1.08rem;font-weight:700;line-height:1.15;margin-top:5px}
+.unit em{font-style:normal;color:var(--lime)}
+.each{text-align:center;font-size:.95rem;font-weight:600;color:var(--amber);margin-top:6px;min-height:1.35em}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:54px;background:none;cursor:grab;touch-action:none}
+input[type=range]:active{cursor:grabbing}
+input[type=range]:focus-visible{outline-offset:0;border-radius:27px}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:#12062e;box-shadow:inset 0 0 0 3px var(--line)}
+input[type=range]::-moz-range-track{height:18px;border-radius:9px;background:#12062e;box-shadow:inset 0 0 0 3px var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;margin-top:-15px;border-radius:50%;background:var(--ball);box-shadow:0 4px 0 #0c0322}
+input[type=range]::-moz-range-thumb{width:48px;height:48px;border:0;border-radius:50%;background:var(--ball)}
+:root{--ball:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><circle cx='24' cy='24' r='24' fill='%23ffb52e'/><path d='M9 5c9 11 9 27 0 38M39 5c-9 11-9 27 0 38' fill='none' stroke='%231b0b3f' stroke-width='3'/><circle cx='17' cy='12' r='4' fill='%23fff3da'/></svg>") center/cover #ffb52e}
+.wiggle input{animation:wig .5s 2}
+@keyframes wig{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.ticks{position:relative;height:17px;margin:-7px 24px 10px;font-size:.8rem;font-weight:700;color:#c3addf}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+
+/* landing */
+
+.wait .after,.wait .deck,.landed .mine{visibility:hidden}
+.slot{display:grid}.slot>*{grid-area:1/1;text-align:center}.asked{margin:0 0 8px;text-align:center;line-height:1.25;text-wrap:balance}.mine .big{color:var(--amber);font-size:min(21vw,6rem)}.landed .deck{animation:pop .3s var(--spring) both}
 .truth{text-align:center}
-.truth .big{color:var(--cream);font-size:clamp(3rem,18vw,5rem)}
-.fact{background:var(--card);border-radius:20px;padding:16px;margin-top:14px}
-a{color:var(--sky);font-weight:700;display:inline-block;padding:10px 0 2px}
-.emojis{display:flex;justify-content:center;gap:6px;font-size:2rem;margin:18px 0}
-.emojis span{animation:pop .5s var(--spring) both}
-textarea{width:100%;margin-top:18px;border-radius:14px;padding:12px;font:inherit;background:var(--cream);color:var(--ink);resize:none;user-select:all}
-.conf{position:fixed;top:-12px;width:9px;height:15px;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.truth .big{color:var(--cream);font-size:min(21vw,6rem)}
+.stamp{position:absolute;z-index:2;top:4px;left:2px;white-space:nowrap;background:var(--c);color:var(--ink);border-radius:12px;padding:5px 14px 7px;font-size:1.5rem;font-weight:800;line-height:1.1;transform:rotate(-4deg);box-shadow:0 5px 0 #0c0322}
+.landed .stamp{animation:stamp .45s var(--spring) both}
+@keyframes stamp{from{transform:rotate(-16deg) scale(1.8);opacity:0}}
+.landed .truth{animation:pop .35s var(--spring) both}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.you{font-weight:700;text-align:center;margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}
+.fact{font-size:1.06rem;line-height:1.35}
+a{color:var(--sky);font-weight:700;font-size:.92rem;display:inline-block;padding:9px 0 11px;line-height:1.2}
+#vs:not(:empty){font-weight:800;color:var(--lime);margin-bottom:6px}
+.marks{display:flex;justify-content:center;gap:6px;font-size:1.75rem;line-height:1.2}
+.marks span{animation:pop .45s var(--spring) both}
+.persona{text-align:center;margin:6px 0 12px}
+.persona b{display:block;font-size:1.5rem;font-weight:800;line-height:1.15}
+textarea{width:100%;margin-top:10px;border-radius:14px;padding:12px;font:inherit;background:var(--cream);color:var(--ink);resize:none;user-select:all}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:720px){h1{margin-top:4px}.board{padding-top:10px}.big{font-size:3.8rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+@media(max-height:690px){.stage{min-height:110px}.home .stage{min-height:120px}h2{font-size:1.28rem}.jumbo{margin-top:6px;padding:10px 14px}.each{margin-top:2px}.btn{min-height:52px}}
+@media(max-height:690px){.truth .big,.mine .big{font-size:min(17vw,4.6rem)}.asked{font-size:.88rem;margin-bottom:4px}.you{margin-top:5px;padding-top:5px}}
+@media(max-height:640px){.stage{min-height:84px}.dial button{min-height:40px}input[type=range]{height:50px}.ticks{margin-bottom:5px}.deck{padding:9px 12px}.fact{font-size:1rem}.persona{margin:2px 0 8px}.persona b{font-size:1.3rem}.pair{margin-top:6px}.quiet{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
 <main id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="say" class="sr" aria-live="polite"></div>
 <script>
 "use strict";
-// Figures checked against the linked pages on 26 December 2026. Wikipedia's is live and keeps climbing.
-const Q = (question, unit, answer, counts, fact, source, url) => ({question, unit, answer, counts, fact, source, url});
+/*DATA*/
+// Figures checked against the linked pages on 26 December 2026. Wikipedia's and Chess.com's are live counters.
+// The first argument names the question in results and on Reddit; keep it stable.
+const Q = (id, question, unit, answer, counts, fact, source, url) => ({id, question, unit, answer, counts, fact, source, url});
 const GAMES = [
-{name:"Snacks, screens & stages", blurb:"Ramen, Mario Kart and Swifties", icon:"🍿", color:"var(--pink)", qs:[
- Q("Golden! How many views did KPop Demon Hunters rack up in its first 91 days on Netflix?","views",325.1e6,
+{name:"Snacks, screens & stages", color:"#ff4fa3", qs:[
+ Q("KPop Demon Hunters", "Golden! How many views did KPop Demon Hunters rack up in its first 91 days on Netflix?","views",325.1e6,
   "Netflix views: total hours watched divided by the film's running time.",
   "That buried the No. 2 film, Red Notice, which managed 230.9 million.",
   "Netflix Tudum, all-time Top 10","https://www.netflix.com/tudum/top10/most-popular"),
- Q("Slurp. How many servings of instant noodles did humanity inhale in 2025?","servings",123.4e9,
+ Q("instant noodles", "Slurp. How many servings of instant noodles did humanity inhale in 2025?","servings",123.4e9,
   "Estimated global demand, counted in single servings.",
   "China and Hong Kong alone got through 43 billion. Indonesia came next with 14.5 billion.",
   "World Instant Noodles Association","https://instantnoodles.org/en/noodles/demand/trivia/"),
- Q("Mario Kart 8 Deluxe: how many copies have been blue-shelled into homes?","copies",72e6,
+ Q("Mario Kart 8", "Mario Kart 8 Deluxe: how many copies have been blue-shelled into homes?","copies",72e6,
   "Units sold worldwide since launch, to 30 September 2026.",
   "Animal Crossing: New Horizons is next on the Switch list at 50.63 million.",
   "Nintendo sales data","https://www.nintendo.co.jp/ir/en/finance/software/switch.html"),
- Q("Friendship bracelets out: about how many tickets did the Eras Tour (2023–2024) sell?","tickets",10.055e6,
+ Q("Eras Tour", "Friendship bracelets out: about how many tickets did the Eras Tour (2023–2024) sell?","tickets",10.055e6,
   "All shows on the tour. This is Pollstar's estimate.",
   "It ran for 149 shows, with an estimated average crowd of 67,487.",
   "Pollstar (industry tracker)","https://news.pollstar.com/2024/12/09/taylor-swifts-eras-tour-sets-all-time-touring-record-breaking-2b/"),
- Q("How many emojis are there? Yes, ALL of them.","emojis",3972,
+ Q("emojis", "How many emojis are there? Yes, ALL of them.","emojis",3972,
   "Emoji version 18.0 total, counting every skin tone, flag and combo.",
   "2,430 of them are people and body parts. Only 270 are flags.",
-  "Unicode Consortium","https://www.unicode.org/emoji/charts/emoji-counts.html")
-]},
-{name:"Wild planet", blurb:"Snakes, toilets and fish farms", icon:"🐍", color:"var(--sky)", qs:[
- Q("Nope ropes: how many people get bitten by a snake every year?","people a year",5.4e6,
-  "WHO estimate of all snake bites worldwide, venomous or not.",
-  "Between 81,410 and 137,880 people a year die from them.",
-  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"),
- Q("No loo, no door, no nothing: how many people still poop in the open?","people",354e6,
-  "People practising open defecation in 2024.",
-  "3.4 billion people still lacked safely managed sanitation that year.",
-  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/sanitation"),
- Q("Fish farming is huge. How many tonnes of fish, shellfish and other water critters did we FARM in 2024?","tonnes",103e6,
-  "Farmed aquatic animals only. No wild catch, no seaweed.",
-  "2024 was the first year fish farms topped 100 million tonnes.",
-  "UN FAO, State of World Fisheries and Aquaculture 2026","https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en"),
- Q("Timber! How many hectares of forest got cleared per year, on average, in 2015–2025?","hectares a year",10.9e6,
-  "Deforestation: forest turned into other land use. Regrowth is not subtracted. 1 hectare is about 1.4 football pitches.",
-  "It was 17.6 million hectares a year in 1990–2000. Forests still cover 32% of land.",
-  "UN FAO, Forest Resources Assessment 2025","https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en"),
- Q("Boarding now: how many passengers did all the world's airports handle in 2025?","passengers",9.8e9,
-  "Counted at each airport, so one flight counts at departure and again on arrival.",
-  "Guangzhou's airport sank to 57th busiest in 2022, then bounced back to 9th in 2025.",
-  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/")
-]},
-{name:"Humans vs. machines", blurb:"Robots, Roblox and edit wars", icon:"🤖", color:"var(--amber)", qs:[
- Q("The robots are coming. How many new industrial robots clocked in during 2025?","robots",603000,
-  "Factory robots newly installed that year, not the total at work.",
-  "Asia took 76% of them.",
-  "International Federation of Robotics","https://ifr.org/worldrobotics/report-2026"),
- Q("Oof. How many people played Roblox on an average day in July–September 2026?","daily players",138e6,
-  "Daily active users, as Roblox reports them.",
-  "Together they clocked 34 billion hours in that one quarter.",
-  "Roblox investor relations","https://ir.roblox.com/"),
- Q("Edit wars! How many edits has English Wikipedia had, ever?","edits",1388607307,
-  "All page edits since it was set up, as of 26 December 2026.",
-  "All that typing has produced 7,281,068 articles.",
-  "Wikipedia's own statistics (live)","https://en.wikipedia.org/wiki/Special:Statistics"),
- Q("How many original Nintendo Switch consoles are out there in the wild?","consoles",157.2e6,
-  "Units sold worldwide to 30 September 2026. Switch 2 not included.",
-  "That beats the Nintendo DS at 154.02 million and the Game Boy at 118.69 million.",
-  "Nintendo sales data","https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
- Q("Skip, skip, replay: how many monthly users did Spotify have in July–September 2026?","users",788e6,
-  "Monthly active users, free and paid, as Spotify reports them.",
-  "306 million of them pay for Premium.",
-  "Spotify Q3 2026 company results","https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/")
-]}];
-// Only turn up in the daily round.
-const EXTRA = [
- Q("Ne Zha 2, the biggest film released in 2025: how much has it taken at the box office worldwide?","US$",2270700370,
+  "Unicode Consortium","https://www.unicode.org/emoji/charts/emoji-counts.html"),
+ Q("Baby Shark", "Doo doo doo doo doo doo: how many views did Baby Shark have on YouTube by February 2026?","views",16643177027,
+  "Views of the Baby Shark Dance video, as of 4 February 2026.",
+  "That's about two plays for every human alive. The girl singing was 10 years old.",
+  "Guinness World Records","https://www.guinnessworldrecords.com/world-records/95003-most-viewed-video-online"),
+ Q("GTA V", "How many copies of GTA V have been shipped while we all waited for GTA VI?","copies",230e6,
+  "Units sold in to shops and stores across three console generations, to 30 June 2026. The maker says 'over' this figure.",
+  "The whole Grand Theft Auto series is at almost 475 million.",
+  "Game Developer, from Take-Two's results","https://www.gamedeveloper.com/business/gta-v-surpasses-230-million-sales-months-before-gta-vi-touches-down"),
+ Q("Eurovision", "Glitter, key changes, chaos: how many people did Eurovision 2026 reach on TV?","people",132e6,
+  "TV reach across 35 markets, as the organisers count it.",
+  "In Finland, 92.8% of everyone watching TV had the final on.",
+  "European Broadcasting Union","https://www.ebu.ch/news/2026/06/bangaranga-70th-eurovision-song-contest-huge-hit-with-young-audiences-as-world-s-largest-live-music-event-celebrates-seven-decad"),
+ Q("eggs", "Crack on: how many tonnes of eggs did the world's birds lay for us in 2024?","tonnes",100e6,
+  "World egg production, all farmed birds. 1 tonne is 1,000 kg.",
+  "6 in every 100 tonnes didn't come from hens at all.",
+  "UN FAO, production statistics 2010–2024","https://www.fao.org/statistics/highlights-archive/highlights-detail/agricultural-production-statistics-2010-2024/en"),
+ Q("Ne Zha 2", "A demon kid beat all of Hollywood. How much has Ne Zha 2, 2025's biggest film, made in cinemas worldwide?","US$",2270700370,
   "Ticket sales to date, all countries.",
   "99% of that money came from outside the US and Canada.",
   "Box Office Mojo (industry tracker)","https://www.boxofficemojo.com/year/world/2025"),
- Q("How many passengers went through Atlanta, the world's busiest airport, in 2025?","passengers",106302208,
-  "Arrivals plus departures; people in direct transit count once.",
-  "Traffic actually slipped 1.6% from 2024 and Atlanta still came first.",
-  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
- Q("How many tonnes of fossil CO₂ is the world forecast to emit in 2026?","tonnes of CO₂",38.2e9,
+ Q("Spotify", "Skip, skip, replay: how many monthly users did Spotify have in July–September 2026?","users",788e6,
+  "Monthly active users, free and paid, as Spotify reports them.",
+  "306 million of them pay for Premium.",
+  "Spotify Q3 2026 company results","https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/"),
+ Q("recorded music", "Bops pay. How much money did recorded music pull in worldwide in 2025?","US$",31.7e9,
+  "Revenue to record companies: streaming, physical, downloads and licensing. No concert tickets.",
+  "Streaming made 69.6% of it, and Latin America grew fastest at 17.1%.",
+  "IFPI Global Music Report 2026","https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/")
+]},
+{name:"Wild planet", color:"#5cd6ff", qs:[
+ Q("snake bites", "Nope ropes: how many people get bitten by a snake every year?","people a year",5.4e6,
+  "WHO estimate of all snake bites worldwide, venomous or not.",
+  "Between 81,410 and 137,880 people a year die from them.",
+  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"),
+ Q("shark bites", "Cue the cello: how many people did sharks bite, unprovoked, in all of 2025?","people",65,
+  "Confirmed unprovoked bites worldwide, for the whole year.",
+  "Nine were fatal. Some reported 'shark' bites get thrown out because another fish did it.",
+  "Florida Museum, International Shark Attack File","https://www.floridamuseum.ufl.edu/shark-attacks/yearly-worldwide-summary/"),
+ Q("open-air pooping", "No loo, no door, no nothing: how many people still poop in the open?","people",354e6,
+  "People practising open defecation in 2024.",
+  "3.4 billion people still lacked safely managed sanitation that year.",
+  "UN WHO fact sheet, 2026","https://www.who.int/news-room/fact-sheets/detail/sanitation"),
+ Q("fish farming", "Fish farming is huge. How many tonnes of fish, shellfish and other water critters did we FARM in 2024?","tonnes",103e6,
+  "Farmed aquatic animals only. No wild catch, no seaweed.",
+  "2024 was the first year fish farms topped 100 million tonnes.",
+  "UN FAO, State of World Fisheries and Aquaculture 2026","https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en"),
+ Q("deforestation", "Timber! How many hectares of forest got cleared per year, on average, in 2015–2025?","hectares a year",10.9e6,
+  "Forest turned into other land use. New trees aren't subtracted. 1 hectare is a 100 m square.",
+  "It was 17.6 million hectares a year in 1990–2000. Forests still cover 32% of land.",
+  "UN FAO, Forest Resources Assessment 2025","https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en"),
+ Q("trees", "Somebody counted. How many trees are there on Earth?","trees",3.04e12,
+  "A 2015 estimate built from satellite images and forest counts.",
+  "There were nearly twice as many before humans got busy: the total is down about 46%.",
+  "Yale University, study in Nature","https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them"),
+ Q("ants", "How many ants are alive right now?","ants",20e15,
+  "A 2022 estimate, and the scientists say it's on the low side.",
+  "Together they outweigh every wild bird and wild mammal combined.",
+  "Phys.org, on a study in PNAS","https://phys.org/news/2022-09-ants-earth-quadrillion.html"),
+ Q("wild birds", "Look up: how many wild birds are flapping about the planet?","birds",50e9,
+  "A 2021 estimate from bird-spotters' sightings, 2010–2019. The true range is wide.",
+  "The house sparrow wins, with about 1.6 billion of them.",
+  "UNSW Sydney","https://www.unsw.edu.au/newsroom/news/2021/05/from-avocet-to-zebra-finch--big-data-study-finds-more-than-50-bi"),
+ Q("T. rexes", "How many T. rexes ever stomped around, in total?","T. rexes",2.5e9,
+  "Every one that ever lived, over the whole run of the species. A 2021 estimate with a very wide range.",
+  "The scientist behind it had been pestering his colleagues with this question for years.",
+  "UC Berkeley, study in Science","https://news.berkeley.edu/2021/04/15/how-many-t-rexes-were-there-billions/"),
+ Q("gut worms", "Sorry about this one. How many people have worms living in their gut?","people",1.5e9,
+  "People infected with soil-transmitted worms. A WHO estimate, 2023.",
+  "Adult worms can put out thousands of eggs each day.",
+  "UN WHO fact sheet, 2023","https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"),
+ Q("mountain gorillas", "How many mountain gorillas are left in the wild?","gorillas",1063,
+  "The latest count, still current in October 2025.",
+  "Counters tell them apart by testing the DNA in their poo.",
+  "WWF","https://www.wwf.org.uk/node/50536"),
+ Q("alien planets", "How many planets have we confirmed around other stars?","planets",6488,
+  "Confirmed exoplanets in NASA's archive, end of 2026.",
+  "Two of the ones added this year are as big as Jupiter and about as dense as cotton candy.",
+  "NASA Exoplanet Archive","https://exoplanetarchive.ipac.caltech.edu/docs/exonews_archive.html"),
+ Q("fossil CO₂", "Take a deep breath. How many tonnes of fossil CO₂ is the world forecast to puff out in 2026?","tonnes of CO₂",38.2e9,
   "A projection. CO₂ from fossil sources; land-use change is left out.",
   "India's fossil emissions are projected to rise 4.4% in 2026, while the world total dips 0.4%.",
-  "Global Carbon Budget 2026","https://globalcarbonbudget.org/gcb-2026/the-global-carbon-budget-faqs-2026/"),
- Q("How many tonnes of e-waste did the world generate in 2022?","tonnes",62e6,
-  "Thrown-away electrical and electronic equipment.",
-  "Only 22.3% was recorded as properly collected and recycled.",
-  "UN ITU, Global E-waste Monitor 2024","https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx"),
- Q("How many people use the internet in 2026?","people",6.3e9,
+  "Global Carbon Budget 2026","https://globalcarbonbudget.org/gcb-2026/the-global-carbon-budget-faqs-2026/")
+]},
+{name:"Humans vs. machines", color:"#ffb52e", qs:[
+ Q("robots", "The robots are coming. How many new industrial robots clocked in during 2025?","robots",603000,
+  "Factory robots newly installed that year, not the total at work.",
+  "Asia took 76% of them.",
+  "International Federation of Robotics","https://ifr.org/worldrobotics/report-2026"),
+ Q("Roblox", "Oof. How many people played Roblox on an average day in July–September 2026?","daily players",138e6,
+  "Daily active users, as Roblox reports them.",
+  "Together they clocked 34 billion hours in that one quarter.",
+  "Roblox investor relations","https://ir.roblox.com/"),
+ Q("Wikipedia edits", "Edit wars! How many edits has English Wikipedia had, ever?","edits",1388607307,
+  "All page edits since it was set up, as of 26 December 2026.",
+  "All that typing has produced 7,281,068 articles.",
+  "Wikipedia's own statistics (live)","https://en.wikipedia.org/wiki/Special:Statistics"),
+ Q("Nintendo Switch", "How many original Nintendo Switch consoles have been sold?","consoles",157.2e6,
+  "Units sold worldwide to 30 September 2026. Switch 2 not included.",
+  "That beats the Nintendo DS at 154.02 million and the Game Boy at 118.69 million.",
+  "Nintendo sales data","https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"),
+ Q("internet users", "Hello from in here. How many people use the internet in 2026?","people",6.3e9,
   "Individuals online. A 2026 estimate.",
   "93% of people in high-income countries are online, against 32% in low-income ones.",
   "UN ITU, Facts and Figures 2026","https://www.itu.int/en/ITU-D/Statistics/pages/facts/default.aspx"),
- Q("How many smartphones were shipped worldwide in just July–September 2026?","phones",258.1e6,
+ Q("smartphones", "New phone, who dis: how many smartphones shipped worldwide in just July–September 2026?","phones",258.1e6,
   "Units shipped by makers in one quarter, not sales to people. Tracker estimate.",
   "That was down 21.2% on a year earlier, the steepest quarterly drop IDC has recorded.",
   "IDC (industry tracker)","https://www.idc.com/promo/smartphone-market-share"),
- Q("How much money did recorded music make worldwide in 2025?","US$",31.7e9,
-  "Revenue to record companies: streaming, physical, downloads and licensing. No concert tickets.",
-  "Streaming made 69.6% of it, and Latin America grew fastest at 17.1%.",
-  "IFPI Global Music Report 2026","https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/")];
-
-const TIERS = [[1.1,"Dead centre","🎯"],[1.35,"So close","🔥"],[2,"In the park","👌"],[5,"Outfield","🧢"],[Infinity,"Left the city","🚀"]];
-const RANKS = [[450,"Human measuring tape"],[375,"Stadium oracle"],[300,"Seriously sharp"],[200,"Solid swing"],[100,"Running on vibes"],[0,"Lovably lost"]];
-const SECONDS = 25, READ = 3, SITE = "https://fractalsaurabh0710.github.io/ballpark/";
+ Q("e-waste", "Dead phones, sad toasters: how many tonnes of electronics did we bin in 2022?","tonnes",62e6,
+  "Thrown-away electrical and electronic equipment.",
+  "Only 22.3% was recorded as properly collected and recycled.",
+  "UN ITU, Global E-waste Monitor 2024","https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx"),
+ Q("humans ever", "How many humans have ever been born?","humans",117e9,
+  "Everyone, ever, including you. A rough estimate from 2022.",
+  "The sums start with just two people.",
+  "Population Reference Bureau","https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/"),
+ Q("lost containers", "Oops. How many shipping containers fell into the sea in 2025?","containers",1478,
+  "Containers lost at sea worldwide, estimated by the shipping industry.",
+  "One sinking ship took 640 of them down with it. About 280 million made it.",
+  "World Shipping Council","https://www.worldshipping.org/news/world-shipping-council-releases-containers-lost-at-sea-report-2026-update"),
+ Q("satellites", "How many working satellites are circling over your head?","satellites",15700,
+  "Satellites still functioning, as of November 2026.",
+  "About 4,000 more are up there switched off or dead.",
+  "European Space Agency","https://sdup.esoc.esa.int/discosweb/statistics/"),
+ Q("space junk", "How many bits of space junk, marble-sized to fist-sized, are whizzing round the Earth?","pieces",1.5e6,
+  "Debris from 1 cm to 10 cm across. A European Space Agency model estimate for 2026.",
+  "Add the crumbs, 1 mm to 1 cm, and there are another 230 million.",
+  "European Space Agency","https://sdup.esoc.esa.int/discosweb/statistics/"),
+ Q("Moon rocks", "How many kilograms of Moon did the Apollo astronauts haul home?","kg",382,
+  "All rocks, pebbles, sand and dust from six landings, 1969–1972.",
+  "The soil has bits of the Sun in it: solar radiation got trapped in the dust.",
+  "NASA Lunar Sample Laboratory","https://curator.jsc.nasa.gov/lunar/"),
+ Q("airport crowds", "Boarding now: how many passengers did all the world's airports handle in 2025?","passengers",9.8e9,
+  "Counted at each airport, so one flight counts at departure and again on arrival.",
+  "Guangzhou's airport sank to 57th busiest in 2022, then bounced back to 9th in 2025.",
+  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
+ Q("Atlanta airport", "Shoes off, laptop out: how many passengers squeezed through Atlanta, the world's busiest airport, in 2025?","passengers",106302208,
+  "Arrivals plus departures; people in direct transit count once.",
+  "Traffic actually slipped 1.6% from 2024 and Atlanta still came first.",
+  "Airports Council International (ACI)","https://aci.aero/2026/07/15/worlds-busiest-airports-atlanta-holds-asia-climbs-strong-demand-while-asia-pacific-growth-reshape-the-rankings/"),
+ Q("reading", "How many adults on Earth can't read or write?","adults",739e6,
+  "UNESCO figure from 2025.",
+  "UNESCO tells the story of Gogo from Kenya, called the world's oldest primary school pupil.",
+  "UN UNESCO","https://www.unesco.org/en/literacy"),
+ Q("headaches", "Ow. How many people had a headache disorder in 2021?","people",3.1e9,
+  "Migraine, tension-type and the rest. A WHO estimate.",
+  "That's about 40% of everyone.",
+  "UN WHO fact sheet, 2025","https://www.who.int/news-room/fact-sheets/detail/headache-disorders"),
+ Q("Chess.com", "Pawn to e4: how many members has Chess.com signed up?","members",313355049,
+  "All accounts ever made and still listed, as of 26 December 2026.",
+  "They play more than ten million games a day.",
+  "Chess.com member count (live)","https://www.chess.com/members")
+]}];
+const SECONDS = 25, READ = 3;
 // Day 1 is 26 December 2026; everyone gets the same seven questions on the same UTC day.
 const DAY = Math.floor((Date.now() - Date.UTC(2026,11,26))/864e5) + 1;
+const POOL = GAMES.flatMap(g => g.qs);
+// Every daily opens on one of these.
+const HOOKS = ["ants","shark bites","T. rexes","trees","gut worms","humans ever","open-air pooping","snake bites","emojis","Moon rocks","Baby Shark","satellites","space junk","lost containers","mountain gorillas","instant noodles","wild birds","alien planets"];
+// The pool is shuffled once per cycle and dealt seven a day, so nothing repeats within a cycle.
+// Add questions to GAMES and the cycle gets longer by itself.
 function dailyQs(day){
-  const pool = GAMES.flatMap(g => g.qs).concat(EXTRA);
-  let seed = day*2654435761 >>> 0;
+  const pool = [...POOL], days = Math.floor(pool.length/7), nth = (day-1)%days;
+  let seed = (Math.floor((day-1)/days)+1)*2654435761 >>> 0;
   const rand = () => (seed = (seed*1664525 + 1013904223) >>> 0) / 4294967296;
   for(let i=pool.length-1;i>0;i--){ const j = Math.floor(rand()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
-  return pool.slice(0,7);
+  const openers = pool.filter(q => HOOKS.includes(q.id)).slice(0,days), rest = pool.filter(q => !openers.includes(q));
+  return [openers[nth], ...rest.slice(nth*6, nth*6+6)];
 }
-const gameOf = g => g === "daily" ? {name:"Daily 7 · #"+DAY, icon:"🏟️", color:"var(--lime)", qs:dailyQs(DAY)} : GAMES[g];
-const saved = () => { try{ const d = JSON.parse(store.get("daily")); return d && d.day === DAY ? d : null; }catch{ return null; } };
-// Days played in a row, counting today or yesterday as still alive.
-const dayStreak = () => { const [last,n] = String(store.get("days") || "").split(":").map(Number); return last >= DAY-1 ? n : 0; };
+const RANKS = [[450,"Human measuring tape"],[375,"Stadium oracle"],[300,"Seriously sharp"],[200,"Solid swing"],[100,"Running on vibes"],[0,"Lovably lost"]];
+const PERSONAS = {
+  "The Sniper":"You barely miss. It's a little unsettling.",
+  "The Exaggerator":"Your misses go big. You also describe every fish you catch.",
+  "The Lowballer":"The world is bigger than you think. Yes, even bigger than that.",
+  "The Chaos Merchant":"Dead on, then into orbit. Nobody can predict you, including you.",
+  "The Butterfingers":"You have to let go of the ball. That's the game.",
+  "The Steady Arm":"No drama, no disasters. Every team needs one of you."
+};
+/*END DATA*/
+const TIERS = [[1.1,"Dead centre","🎯","lime"],[1.35,"So close","🔥","amber"],[2,"In the park","👌","sky"],[5,"Outfield","🧢","cream"],[Infinity,"Left the city","🚀","pink"]];
+const SITE = window.BALLPARK_SITE ?? "https://fractalsaurabh0710.github.io/ballpark/";
+const HUMANS = 8.3e9;  // from ITU: 6.3 billion people online is 76% of the world
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* rules */
 const off = (g,a) => Math.max(g/a, a/g);
 const points = (g,a) => { const d = Math.abs(Math.log10(g/a)); return d < .009 ? 100 : Math.round(100*Math.max(0, 1-d)); };
 const tierOf = r => TIERS.find(t => r <= t[0]);
@@ -196,193 +342,434 @@ function makeRange(a){
   for(;;){
     const k = 6*Math.pow(40/6, Math.random()), dir = Math.random()<.5 ? -1 : 1;
     const span = 3.8 + Math.random()*.8, at = .15 + Math.random()*.7, answerAt = at - dir*Math.log10(k)/span;
-    if(answerAt < .08 || answerAt > .92) continue;
     const lo = Math.log10(a) - answerAt*span;
+    if(answerAt < .08 || answerAt > .92 || lo < 0) continue;
     return {lo, span, start: a*Math.pow(k, dir)};
   }
 }
-function fmt(n, digits=3){
-  const units = [[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]];
-  let i = units.findIndex(u => n >= u[0]*.9995);
-  if(n < 1e4) return Math.round(n).toLocaleString("en");
-  if(i < 0) return String(Number(n.toPrecision(digits)));
-  return Number((n/units[i][0]).toPrecision(digits)) + units[i][1];
+
+/* numbers */
+// The value as shown: whatever is on screen is what gets scored.
+const shown = n => Number(n.toPrecision(3)) < 1000 ? Math.max(1, Math.round(n)) : Number(n.toPrecision(3));
+function parts(n, digits=3){
+  if(n < 999500) return [Math.round(Number(n.toPrecision(Math.max(digits, n<1000 ? 3 : 0)))).toLocaleString("en"), ""];
+  const [size,word] = [[1e18,"quintillion"],[1e15,"quadrillion"],[1e12,"trillion"],[1e9,"billion"],[1e6,"million"]].find(u => n >= u[0]*.9995);
+  return [String(Number((n/size).toPrecision(digits))), word];
+}
+const fmt = (n, digits) => parts(n, digits).filter(Boolean).join(" ");
+const cash = q => q.unit === "US$" ? "$" : "";
+const unitOf = q => q.unit === "US$" ? "US dollars" : q.unit;
+// The live hint that makes a huge number something you can reason about.
+function each(n, q){
+  const x = n/HUMANS, neat = v => v < 10 ? Number(v.toPrecision(2)) : fmt(v, 2);
+  if(q.unit === "kg") return "";
+  if(x > 1.05 && /^(people|adults|users|members)$/.test(q.unit)) return "That's more people than exist";
+  if(cash(q)) return x < 1 ? `${Math.max(1,Math.round(x*100))} cent${x<.015?"":"s"} per human` : `$${neat(x)} per human`;
+  if(q.unit.startsWith("tonnes")) return x*1000 < 1 ? `${neat(x*1e6)} grams per human` : `${neat(x*1000)} kg per human`;
+  return x >= .95 ? `${neat(x)} for every human` : `1 for every ${neat(1/x)} humans`;
 }
 
-/* storage, sound */
+/* storage */
 const mem = {};
 const store = {
   get(k){ try{ return localStorage.getItem("ballpark."+k) ?? mem[k]; }catch{ return mem[k]; } },
   set(k,v){ mem[k] = String(v); try{ localStorage.setItem("ballpark."+k, v); }catch{} }
 };
-let muted = store.get("muted")==="1", ac;
-function tone(freq, when=0, len=.12, type="triangle", vol=.15){
-  if(muted) return;
-  try{
-    ac ||= new (window.AudioContext||window.webkitAudioContext)();
-    ac.resume();
-    const t = ac.currentTime+when, o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+len);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len);
-  }catch{}
+const saved = () => { try{ const d = JSON.parse(store.get("daily2")); return d && d.day === DAY ? d : null; }catch{ return null; } };
+// Days played in a row, counting today or yesterday as still alive.
+const dayStreak = () => { const [last,n] = String(store.get("days") || "").split(":").map(Number); return last >= DAY-1 ? n : 0; };
+
+/* sound: all synthesised */
+let muted = store.get("muted")==="1", ac, hiss;
+function audio(){
+  if(muted) return null;
+  try{ ac ||= new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); return ac; }catch{ return null; }
+}
+function tone(freq, when=0, len=.12, type="triangle", vol=.15, to=freq){
+  if(!audio()) return;
+  const t = ac.currentTime+when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq,t); o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+len);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len);
+}
+// Filtered noise: the bat, the whoosh and the crowd.
+function noise(from, to, len, vol, swell=.02, when=0){
+  if(!audio()) return;
+  if(!hiss){ hiss = ac.createBuffer(1, ac.sampleRate*3, ac.sampleRate); const d = hiss.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1; }
+  const t = ac.currentTime+when, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = hiss; f.type = "bandpass"; f.Q.value = .9;
+  f.frequency.setValueAtTime(from,t); f.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(.001,t); g.gain.exponentialRampToValueAtTime(vol,t+swell); g.gain.exponentialRampToValueAtTime(.001,t+len);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t,Math.random()*.5,len);
+}
+const crowd = good => { if(good){ noise(700,1500,2.2,.32*good,.25); noise(1800,2600,1.6,.12*good,.3); [880,1040,1320].forEach((f,i) => tone(f,.15+i*.11,.4,"sine",.03*good,f*1.5)); } else noise(520,230,1.3,.3,.18); };
+const buzz = p => { try{ navigator.vibrate?.(p); }catch{} };
+
+/* the stadium */
+const C = {lime:"#c8ff3e",pink:"#ff4fa3",sky:"#5cd6ff",amber:"#ffb52e",cream:"#fff3da"}, PARTY = Object.values(C);
+const sceneCv = document.getElementById("scene"), fxCv = document.getElementById("fx"), sc = sceneCv.getContext("2d"), fx = fxCv.getContext("2d");
+const hash = (a,b=0) => { const x = Math.sin(a*127.1+b*311.7)*43758.5453; return x-Math.floor(x); };
+const world = {fill:.62, fillTo:.62, cheer:0, sad:0, hit:-9, ouch:0, others:[], t:0, cam:null};
+let ball = null, bits = [], W = 0, H = 0;
+let crisp = Math.min(2, devicePixelRatio||1), cost = 0, odd = false;
+function resize(){ W = sceneCv.clientWidth; H = sceneCv.clientHeight;
+  for(const [c,x,r] of [[sceneCv,sc,crisp],[fxCv,fx,Math.min(2,devicePixelRatio||1)]]){ c.width = W*r; c.height = H*r; x.setTransform(r,0,0,r,0,0); }
+}
+addEventListener("resize", resize); resize();
+// Everything in the picture hangs off one rectangle, so the stadium follows the layout.
+const frame = (x,y,w,h) => ({x:x+w/2, sky:y+h*.13, moonX:x+w*.79, hor:y+h*.56, ty:y+h*.79, r:Math.min(w*.46,h*.46), sh:Math.max(44,Math.min(150,h*.3))});
+const RING = [5,2,1.35,1.1].map(x => Math.sqrt(Math.log10(x)/.699)), TILT = .4;
+
+function drawScene(c, W, H, k, w){
+  const mid = k.x, t = w.t;
+  const oval = (x,y,rx,ry,col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); };
+  // night sky
+  let g = c.createLinearGradient(0,0,0,k.hor);
+  g.addColorStop(0,"#12062e"); g.addColorStop(.6,"#33157a"); g.addColorStop(1,"#8a2f93");
+  c.fillStyle = g; c.fillRect(0,0,W,k.hor+2);
+  for(let i=0;i<70;i++){ c.globalAlpha = .35+.5*Math.abs(Math.sin(t*.7+i)); c.fillStyle = C.cream; const z = hash(i,3)>.85?2.4:1.3; c.fillRect(hash(i)*W, hash(i,1)*k.hor*.75, z, z); }
+  c.globalAlpha = 1;
+  // the moon naps until someone hits it
+  const m = Math.max(15,Math.min(34,k.sh*.27)), mx = k.moonX, my = k.sky + (w.ouch>0 ? Math.sin(t*40)*3*w.ouch : 0);
+  oval(mx,my,m*1.5,m*1.5,"#fff3da14"); oval(mx,my,m,m,C.cream); oval(mx+m*.42,my+m*.5,m*.2,m*.17,"#e6d3b8"); oval(mx-m*.5,my+m*.42,m*.12,m*.1,"#e6d3b8");
+  c.strokeStyle = c.fillStyle = "#3a1c6e"; c.lineWidth = Math.max(1.6,m*.09); c.lineCap = "round";
+  for(const s of [-1,1]){
+    if(w.ouch>0) oval(mx+s*m*.34,my-m*.12,m*.13,m*.17,"#3a1c6e");
+    else { c.beginPath(); c.arc(mx+s*m*.34,my-m*.18,m*.17,.35,2.8); c.stroke(); }
+  }
+  if(w.ouch>0) oval(mx,my+m*.36,m*.13,m*.17,"#3a1c6e"); else { c.beginPath(); c.arc(mx,my+m*.2,m*.13,.3,2.84); c.stroke(); }
+  // the city that wild throws leave
+  const top = k.hor-k.sh;
+  for(let i=-1,x=-10;x<W;i++){
+    const bw = 20+hash(i,5)*26, bh = k.sh*(.12+hash(i,6)*.5), curve = Math.pow((x+bw/2-mid)/(W/2||1),2)*k.sh*.3, y = top-curve-bh;
+    if(Math.abs(x+bw/2-mx) < bw/2+m*1.25){ x += bw; continue; }  // leave the moon a gap
+    c.fillStyle = "#200d4d"; c.fillRect(x,y,bw,bh+k.sh);
+    c.fillStyle = "#ffb52e"; for(let a=0;a<(bw-8)/7;a++) for(let b=0;b<bh/9;b++) if(hash(i*9+a,b)>.62){ c.globalAlpha = .75; c.fillRect(x+5+a*7,y+6+b*9,3,4); }
+    c.globalAlpha = 1; x += bw+hash(i,7)*7;
+  }
+  // stands: a bowl that rises towards the edges
+  const n = Math.max(5,Math.round(k.sh/11)), rh = k.sh/(n+.6), bow = x => Math.pow((x-mid)/(W/2||1),2)*k.sh*.3;
+  const bowl = (y0,col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0,k.hor+2); for(let x=0;x<=W+20;x+=20) c.lineTo(x,y0-bow(x)); c.lineTo(W+20,k.hor+2); c.fill(); };
+  bowl(top-5,C.amber); bowl(top-1,"#2b1366");
+  const step = rh*.98, cols = Math.ceil(W/step/2)+1, s = rh*.3;
+  for(let r=n-1;r>=0;r--) for(let i=-cols;i<=cols;i++){
+    const x = mid+(i+(r%2)*.5)*step, h1 = hash(i,r), h2 = hash(r,i);
+    let y = k.hor-7-(r+.45)*rh-bow(x)*((r+1)/n);
+    if(h1 > w.fill){ c.fillStyle = "#43268a"; c.fillRect(x-s*.8,y,s*1.6,s*.8); continue; }
+    const wave = Math.max(0,1-Math.abs(((t*.22)%2.6)*W-W*.4-x)/60);
+    const up = Math.abs(Math.sin(t*(7+h2*4)+h1*9))*w.cheer + wave*.55;
+    y -= up*rh*.62;
+    c.fillStyle = PARTY[Math.floor(h2*5)]; c.fillRect(x-s,y,s*2,rh*.6);
+    if(up>.3 && h2>.35){ c.fillRect(x-s*1.45,y-s*1.7,s*.6,s*2.4); c.fillRect(x+s*.85,y-s*1.7,s*.6,s*2.4); }
+    oval(x,y-s*.55,s*.92,s*.92,["#f7c9a3","#8d5a3a","#5b3524","#e3a878","#c98a5c"][Math.floor(h1*997)%5]);
+    if(w.cheer>.35 && hash(i*7+r,Math.floor(t*9))>.988) { c.fillStyle = "#fff"; c.fillRect(x-s*3,y-s-.8,s*6,1.6); c.fillRect(x-.8,y-s*4,1.6,s*6); oval(x,y-s,s,s,"#fff"); }
+  }
+  // floodlights
+  for(const sgn of [-1,1]){
+    const x = mid+sgn*Math.min(W*.43,390), y = top-bow(x)-k.sh*.42, z = Math.max(4,k.sh*.055);
+    c.fillStyle = "#54379f"; c.fillRect(x-z*.4,y,z*.8,k.sh*.7);
+    c.save(); c.globalCompositeOperation = "lighter";
+    g = c.createLinearGradient(x,y,mid,k.ty); g.addColorStop(0,"#fff3da40"); g.addColorStop(1,"#fff3da00");
+    c.fillStyle = g; c.beginPath(); c.moveTo(x-z*2,y); c.lineTo(x+z*2,y); c.lineTo(mid+k.r*1.15-sgn*k.r*.2,k.ty); c.lineTo(mid-k.r*1.15-sgn*k.r*.2,k.ty); c.fill(); c.restore();
+    c.fillStyle = "#24104f"; c.fillRect(x-z*3.4,y-z*2.6,z*6.8,z*4.4);
+    for(let a=0;a<3;a++) for(let b=0;b<2;b++) oval(x+(a-1)*z*2,y-z*1.4+b*z*2,z*.78,z*.78,C.cream);
+  }
+  // pitch, mown towards the target
+  c.save(); c.beginPath(); c.rect(0,k.hor,W,H-k.hor); c.clip();
+  c.fillStyle = "#12875f"; c.fillRect(0,k.hor,W,H-k.hor);
+  c.fillStyle = "#1a9d6e"; const d = H-k.hor+60;
+  for(let i=-14;i<14;i+=2){ const a = Math.max(34,W/13), b = a*4.5; c.beginPath(); c.moveTo(mid+i*a,k.hor); c.lineTo(mid+(i+1)*a,k.hor); c.lineTo(mid+(i+1)*b,k.hor+d); c.lineTo(mid+i*b,k.hor+d); c.fill(); }
+  g = c.createLinearGradient(0,k.hor,0,H); g.addColorStop(0,"#12062e66"); g.addColorStop(.16,"#12062e00"); g.addColorStop(Math.min(.95,(k.ty+k.r*TILT-k.hor)/(H-k.hor)+.02),"#12062e00"); g.addColorStop(1,"#12062ee0");
+  c.fillStyle = g; c.fillRect(0,k.hor,W,H-k.hor); c.restore();
+  // hoardings
+  for(let x=0,i=0;x<W;x+=46,i++){ c.fillStyle = PARTY[(i*2)%5]; c.fillRect(x,k.hor-7,44,7); }
+  // the target
+  oval(mid,k.ty+k.r*.045,k.r*1.04,k.r*TILT*1.04,"#0a4c38");
+  ["#fff3da","#5cd6ff","#fff3da","#ff4fa3"].forEach((col,i) => oval(mid,k.ty,k.r*RING[i],k.r*TILT*RING[i],i?col:"#6a3fd0"));
+  oval(mid,k.ty,k.r*RING[1]*.96,k.r*TILT*RING[1]*.96,C.sky); oval(mid,k.ty,k.r*RING[2],k.r*TILT*RING[2],C.cream);
+  oval(mid,k.ty,k.r*RING[3],k.r*TILT*RING[3],C.pink);
+  const p = t-w.hit;
+  if(p>=0 && p<1){ c.strokeStyle = C.cream; c.globalAlpha = 1-p; c.lineWidth = 6*(1-p)+1; for(const q of [0,.22]){ c.beginPath(); c.ellipse(mid+w.hx*k.r,k.ty+w.hy*k.r,k.r*(p+q)*.8,k.r*(p+q)*.8*TILT,0,0,7); c.stroke(); } c.globalAlpha = 1; }
+  // where everyone else landed (Reddit only; real throws)
+  for(const [x,y] of w.others) oval(mid+x*k.r,k.ty+y*k.r,3.4,2.4,"#1b0b3f99");
+}
+// Where a throw ends up, in units of the target radius. Short is near you, long is far away.
+function spot(signed, i=0){
+  const d = Math.min(Math.abs(signed)/.699,1.25), a = (hash(i,signed*10)-.5)*2.1, r = Math.sqrt(d);
+  return [Math.sin(a)*r, -Math.sign(signed||1)*Math.cos(a)*r*TILT];
+}
+function drawBall(x, y, r, spin, squash=0){
+  fx.save(); fx.translate(x,y); fx.scale(1+squash,1-squash); fx.rotate(spin);
+  fx.beginPath(); fx.arc(0,0,r,0,7); fx.fillStyle = C.amber; fx.fill(); fx.save(); fx.clip();
+  fx.strokeStyle = "#1b0b3f"; fx.lineWidth = Math.max(1.4,r*.13);
+  for(const s of [-1,1]){ fx.beginPath(); fx.arc(s*r*1.25,0,r*.9,0,7); fx.stroke(); }
+  fx.restore(); fx.lineWidth = Math.max(1.5,r*.12); fx.strokeStyle = "#1b0b3f"; fx.beginPath(); fx.arc(0,0,r,0,7); fx.stroke(); fx.restore();
+}
+function throwBall(from, signed, n){
+  const moon = signed > .699, [x,y] = signed == null ? [.25,1.25*TILT] : moon ? [0,0] : spot(signed,n);
+  ball = {t:0, from, x, y, moon, dud:signed==null, seen:[]};
+  world.hx = x; world.hy = y;
+  noise(2600,900,.09,.5,.004); tone(190,0,.12,"square",.12,70); noise(500,2400,.75,.1,.35,.05); buzz(15);
+}
+const FLIGHT = .95;
+function drawFx(dt){
+  fx.clearRect(0,0,W,H);
+  const k = world.cam;
+  if(ball && k){
+    ball.t += dt; const p = calm ? 1 : Math.min(1,ball.t/FLIGHT), after = ball.t-FLIGHT;
+    const end = ball.moon ? [k.moonX,k.sky] : [k.x+ball.x*k.r, k.ty+ball.y*k.r], r1 = ball.moon ? 5 : Math.max(8,k.r*.085);
+    const e = ball.moon ? 1-Math.pow(1-p,2) : p, r = 24+(r1-24)*Math.pow(e,.6);
+    let x = ball.from[0]+(end[0]-ball.from[0])*e, y = ball.from[1]+(end[1]-ball.from[1])*e, hop = ball.moon ? 0 : Math.sin(p*Math.PI)*Math.min(k.ty-30,H*.36), sq = 0;
+    if(p===1 && !calm && !ball.moon && after<.62){ const b = after<.36 ? after/.36 : (after-.36)/.26, h = after<.36 ? k.r*.24 : k.r*.09; hop = Math.sin(b*Math.PI)*h; sq = after<.05 ? .3 : 0; }
+    if(!ball.moon){ fx.fillStyle = "#1b0b3f55"; fx.beginPath(); fx.ellipse(x,y+r*.55,r*(1.1-Math.min(.6,hop/500)),r*.42,0,0,7); if(p>.35) fx.fill(); }
+    if(p<1){ ball.seen.push([x,y-hop,r]); if(ball.seen.length>14) ball.seen.shift(); } else ball.seen.shift();
+    ball.seen.forEach(([a,b,s],i) => { fx.globalAlpha = i/40; fx.fillStyle = C.amber; fx.beginPath(); fx.arc(a,b,s*(.3+i/20),0,7); fx.fill(); }); fx.globalAlpha = 1;
+    drawBall(x,y-hop,r,p<1 ? ball.t*9 : .5,sq);
+  }
+  bits = bits.filter(b => (b.life -= dt) > 0 && b.y < H+30);
+  for(const b of bits){
+    b.vy += b.g*dt; b.vx *= 1-1.2*dt; b.x += b.vx*dt; b.y += b.vy*dt; b.a += b.s*dt;
+    fx.save(); fx.globalAlpha = Math.min(1,b.life*2); fx.translate(b.x,b.y); fx.rotate(b.a); fx.scale(1,Math.cos(b.a*1.7)); fx.fillStyle = b.c; fx.fillRect(-b.w/2,-b.w*.8,b.w,b.w*1.6); fx.restore();
+  }
+}
+function burst(x, y, n, power=420, g=620){
+  if(calm) return;
+  for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = power*(.25+Math.random()*.75); bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-power*.55,g,a:a,s:(Math.random()-.5)*14,w:5+Math.random()*6,c:PARTY[i%5],life:1.4+Math.random()*1.3}); }
+}
+let before = 0;
+function tick(now){
+  const dt = Math.min(.05,(now-before)/1000); before = now;
+  const st = document.getElementById("stage");
+  if(st){
+    const b = st.getBoundingClientRect(), to = frame(b.x,b.y,b.width,b.height), k = world.cam;
+    // the camera glides between screens
+    if(!k || calm) world.cam = to; else for(const i in to) k[i] += (to[i]-k[i])*Math.min(1,dt*9);
+    if(!calm) world.t += dt;
+    world.fill += (world.fillTo-world.fill)*Math.min(1,dt*2.2);
+    world.cheer = Math.max(0,world.cheer-dt*.42); world.ouch = Math.max(0,world.ouch-dt*.4);
+    // idle crowds get half the frames, and slow phones get a softer picture instead of a slow one
+    const moving = world.cheer > 0 || world.ouch > 0 || Math.abs(to.ty-world.cam.ty) > 1;
+    if(moving || (odd = !odd)){
+      const t0 = performance.now(); drawScene(sc,W,H,world.cam,world);
+      cost += (performance.now()-t0-cost)*.05; if(cost > 11 && crisp > 1){ crisp = Math.max(1,crisp-.5); cost = 0; resize(); }
+    }
+    drawFx(dt);
+  }
+  requestAnimationFrame(tick);
 }
 
 /* screens */
 const app = document.getElementById("app"), $ = s => app.querySelector(s);
 let S, timer;
-const soundBtn = () => `<button class="chip" id="mute" aria-pressed="${muted}">${muted?"🔇 Muted":"🔊 Sound"}</button>`;
-function show(html){
-  clearInterval(timer);
-  app.innerHTML = html;
-  const m = $("#mute");
-  m.onclick = () => { muted = !muted; store.set("muted", muted?1:0); m.outerHTML = soundBtn(); $("#mute").onclick = m.onclick; };
-  scrollTo(0,0);
+const icon = {
+  on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.500 8.500 0 0 1 0 12"/></svg>',
+  off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const ART = [
+  '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 3 22 24M38 5 27 24" stroke="#1b0b3f" stroke-width="3" stroke-linecap="round"/><path d="M9 24c0-7 5-7 5-1s5 6 5-1 5-7 5 0 5 7 5 1 6-7 9 1" fill="none" stroke="#fff3da" stroke-width="4" stroke-linecap="round"/><path d="M4 24h40c0 10-6 17-12 19H16C10 41 4 34 4 24z" fill="#1b0b3f"/><path d="M11 31c3 4 6 4 9 0s6-4 9 0 5 3 8 0" fill="none" stroke="#c8ff3e" stroke-width="3" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h25a8 8 0 0 0 0-16H17a7.500 7.500 0 0 1 0-15h14" fill="none" stroke="#1b0b3f" stroke-width="10" stroke-linecap="round"/><path d="M12 40h2M20 40h2M28 40h2M20 24h2M28 24h2" stroke="#c8ff3e" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="7.500" r="2" fill="#fff3da"/><path d="M36 9h6m3-3-3 3 3 3" fill="none" stroke="#ff4fa3" stroke-width="2.500" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12V6" stroke="#1b0b3f" stroke-width="3"/><circle cx="24" cy="5" r="4" fill="#ff4fa3"/><path d="M4 24v9M44 24v9" stroke="#1b0b3f" stroke-width="5" stroke-linecap="round"/><rect x="8" y="12" width="32" height="31" rx="8" fill="#1b0b3f"/><circle cx="18" cy="25" r="4.500" fill="#c8ff3e"/><circle cx="30" cy="25" r="4.500" fill="#c8ff3e"/><path d="M17 35h14" stroke="#fff3da" stroke-width="3" stroke-linecap="round"/></svg>'
+];
+const soundBtn = () => `<button class="ic" id="mute" aria-label="Sound" aria-pressed="${!muted}">${muted ? icon.off : icon.on}</button>`;
+function show(html, cls=""){
+  clearInterval(timer); app.className = cls; app.innerHTML = html;
+  const wire = () => $("#mute").onclick = () => { muted = !muted; store.set("muted",muted?1:0); $("#mute").outerHTML = soundBtn(); wire(); tone(520); $("#mute").focus(); };
+  wire(); scrollTo(0,0);
 }
+const nextIn = () => { const m = Math.ceil((864e5 - Date.now()%864e5)/6e4); return `${Math.floor(m/60)}h ${m%60}m`; };
+const days = n => n > 1 ? `${n} days in a row` : "Day one";
+
 function home(){
+  const d = saved(), done = d?.marks.length === 7, streak = dayStreak();
+  ball = null; world.others = []; world.fillTo = .62;
+  const line = done ? `You scored ${d.total} out of 700. A new seven lands in ${nextIn()}.`
+    : d ? `You're ${d.marks.length} down, ${7-d.marks.length} to go. The crowd waited for you.`
+    : `First up: ${dailyQs(DAY)[0].question}`;
   show(`<div class="top"><span></span>${soundBtn()}</div>
   <h1>Ballpark</h1>
-  <p class="lede">Guess the number. The closer you land, the more you score.</p>
-  <button class="game" style="--c:var(--lime)" id="daily"><i aria-hidden="true">🏟️</i><b>Daily 7 · #${DAY}</b><span>Same seven for everyone today</span>
-    <span><strong>${saved()?.marks.length === 7 ? `Done: ${saved().total}/700. Next in ${nextIn()}` : saved() ? "Carry on where you left off" : "Play today's round"}${dayStreak() ? ` · 📅 ${dayStreak()}-day streak` : ""}</strong></span></button>
-  ${GAMES.map((g,i) => `<button class="game" style="--c:${g.color}" data-g="${i}">
-    <i aria-hidden="true">${g.icon}</i><b>${g.name}</b><span>${g.blurb}</span>
-    <span><strong>${store.get("best"+i)!=null ? "Best "+store.get("best"+i)+"/500" : "Not played yet"}</strong></span></button>`).join("")}
-  <p class="muted" style="text-align:center">5 questions a game, 25 seconds each. No one knows these exactly.</p>`);
+  <p class="rule">Guess close. Fill the stadium.</p>
+  <div class="stage" id="stage"></div>
+  <button class="daily" id="daily"><b>Daily seven <small>${streak > 1 ? days(streak) : "Day "+DAY}</small></b><p>${line}</p>
+    <span class="btn">${done ? "See my result" : d ? "Carry on" : "Play today's round"}</span></button>
+  ${GAMES.map((g,i) => `<button class="game" style="--c:${g.color}" data-g="${i}">${ART[i]}<b>${g.name}</b>
+    <span>${store.get("best"+i)!=null ? `Best ${store.get("best"+i)}` : "5 throws"}</span></button>`).join("")}`,"home");
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => start(+b.dataset.g));
   $("#daily").onclick = () => start("daily");
 }
-function nextIn(){ const m = Math.ceil((864e5 - Date.now()%864e5)/6e4); return `${Math.floor(m/60)}h ${m%60}m`; }
+// Five from the theme, ones you haven't seen first.
+function deal(g){
+  const seen = String(store.get("seen")||"").split("|"), mix = GAMES[g].qs.map(q => [q, Math.random() + (seen.includes(q.id) ? 1 : 0)]);
+  return mix.sort((a,b) => a[1]-b[1]).slice(0,5).map(x => x[0]);
+}
 function start(g){
-  S = {g, i:0, total:0, streak:0, marks:[], game:gameOf(g)}; tone(520);
-  const d = g === "daily" && saved();
-  if(d){ Object.assign(S, {i:d.marks.length, total:d.total, streak:d.streak, marks:d.marks}); if(S.i === 7) return finish(); }
+  const daily = g === "daily", d = daily && saved();
+  S = {g, i:0, total:0, streak:0, marks:[], logs:[], name:daily ? "Daily seven #"+DAY : GAMES[g].name, qs:daily ? dailyQs(DAY) : deal(g)};
+  tone(520,0,.1); tone(780,.08,.14);
+  if(d){ Object.assign(S, {i:d.marks.length, total:d.total, streak:d.streak, marks:d.marks, logs:d.logs}); if(S.i === 7) return finish(); }
   question();
 }
-
+const fillFor = () => .06 + .94*S.total/(S.qs.length*100);
 function topBar(){
-  return `<div class="top"><button class="chip" id="quit" aria-label="Back to home">✕</button>
-  <span>${S.i+1} of ${S.game.qs.length} · ${S.total} pts</span><span>🔥 ${S.streak}</span>${soundBtn()}</div>`;
+  const cls = m => ({"🎯":"hit","🔥":"hit","👌":"ok","🚀":"bad"}[m] || "on");
+  return `<div class="top"><button class="ic" id="quit" aria-label="Back to home">${icon.x}</button>
+  <span class="dots" role="img" aria-label="Question ${S.i+1} of ${S.qs.length}">${S.qs.map((_,i) => `<i class="${i<S.marks.length ? cls(S.marks[i]) : ""}"></i>`).join("")}</span>
+  <span class="score" id="score" aria-label="Score">${S.total}</span>${S.streak>1 ? `<span aria-label="${S.streak} close ones in a row">🔥${S.streak}</span>` : ""}${soundBtn()}</div>`;
 }
 function question(){
-  const q = S.game.qs[S.i], r = makeRange(q.answer);
-  let val = r.start, moved = false, done = false, lastTick = 6;
+  const q = S.qs[S.i], r = makeRange(q.answer), rookie = !store.get("seen");
+  let val = r.start, moved = false, done = false, lastTick = 6, warned = false, decade;
+  ball = null; world.others = []; world.fillTo = fillFor(); world.cheer = 0;
+  const ticks = []; for(let e=Math.ceil(r.lo+.12); e<=r.lo+r.span-.12; e++) ticks.push(e);
   show(`${topBar()}
-  <div class="bar" id="bar" role="progressbar" aria-label="Time left"><i></i></div>
-  <h2>${q.question}</h2><p class="muted">${q.counts}</p>
-  <div class="board">
-    <div class="big" id="num"></div><div class="unit">${q.unit}</div>
+  <div class="jumbo"><h2>${q.question}</h2><p class="counts">${q.counts}</p>
+    <div class="bulbs" id="bar" role="progressbar" aria-label="Time left">${"<i></i>".repeat(SECONDS)}</div></div>
+  <div class="stage" id="stage"></div>
+  <div class="deck${rookie ? " wiggle" : ""}">
+    <div class="dial">
+      <div><button data-m=".98" aria-label="A bit lower">−2%</button><button data-m=".8" aria-label="Much lower">−20%</button></div>
+      <p><span class="big" id="num"></span><span class="unit" id="unit"></span></p>
+      <div><button data-m="1.02" aria-label="A bit higher">+2%</button><button data-m="1.25" aria-label="Much higher">+25%</button></div>
+    </div>
+    <p class="each" id="each"></p>
     <input type="range" id="sl" min="0" max="10000" step="10" aria-label="Your guess">
-  </div>
-  <div class="nudges">${[["÷1.25",.8,"Much lower"],["−2%",.98,"A bit lower"],["+2%",1.02,"A bit higher"],["×1.25",1.25,"Much higher"]]
-    .map(n => `<button class="btn ghost" data-m="${n[1]}" aria-label="${n[2]}">${n[0]}</button>`).join("")}</div>
-  <button class="btn" id="lock" style="--c:${S.game.color}">Lock it in</button>`);
-  const sl = $("#sl"), num = $("#num"), bar = $("#bar i");
+    <div class="ticks" aria-hidden="true">${ticks.map(e => `<span style="left:${(e-r.lo)/r.span*100}%">${shortNum(e)}</span>`).join("")}</div>
+    <button class="btn" id="lock">${rookie ? "Drag the ball, then throw" : "Throw!"}</button>
+  </div>`,"ask");
+  const sl = $("#sl"), num = $("#num"), bulbs = [...$("#bar").children];
   const paint = () => {
-    const text = (q.unit==="US$" ? "$" : "") + fmt(val);
-    num.textContent = text; sl.setAttribute("aria-valuetext", text+" "+q.unit);
+    const v = shown(val), [n,word] = parts(v), text = cash(q)+n;
+    num.textContent = text; num.className = "big"+(text.length>5 ? " long" : "");
+    num.style.fontWeight = 420+38*Math.min(10,Math.max(0,(Math.log10(val)-r.lo)/r.span*10));  // bigger guess, heavier number
+    $("#unit").innerHTML = `${word ? `<em>${word}</em> ` : ""}${unitOf(q)}`; $("#each").textContent = each(v,q);
+    sl.setAttribute("aria-valuetext", `${text} ${word} ${unitOf(q)}`);
+    const e = Math.floor(Math.log10(val)); if(decade!=null && e!==decade){ tone(300+(e-r.lo)*90,0,.05,"square",.05); buzz(6); } decade = e;
   };
-  sl.value = (Math.log10(val)-r.lo)/r.span*10000; paint();
-  sl.oninput = () => { val = Math.pow(10, r.lo + sl.value/10000*r.span); moved = true; paint(); };
+  const place = () => sl.value = (Math.log10(val)-r.lo)/r.span*10000;
+  const touch = () => { if(!moved){ moved = true; $("#lock").textContent = "Throw!"; $(".deck").classList.remove("wiggle"); } };
+  place(); paint();
+  sl.oninput = () => { val = Math.pow(10, r.lo + sl.value/10000*r.span); touch(); paint(); };
   app.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
-    val = Math.min(Math.pow(10,r.lo+r.span), Math.max(Math.pow(10,r.lo), val*b.dataset.m));
-    sl.value = (Math.log10(val)-r.lo)/r.span*10000; moved = true; paint(); tone(b.dataset.m<1?330:440,0,.05);
+    const m = +b.dataset.m, next = val*m;
+    val = Math.min(Math.pow(10,r.lo+r.span), Math.max(Math.pow(10,r.lo), shown(next)===shown(val) ? shown(val)+Math.sign(m-1) : next));
+    place(); touch(); paint(); tone(m<1?330:440,0,.05);
   });
-  const submit = () => { if(done) return; done = true; reveal(q, moved ? val : null); };
-  $("#lock").onclick = submit;
-  sl.onkeydown = e => { if(e.key==="Enter") submit(); };
+  const submit = () => {
+    if(done) return; done = true;
+    const b = sl.getBoundingClientRect(); reveal(q, moved ? shown(val) : null, [b.x+24+(b.width-48)*sl.value/10000, b.y+b.height/2]);
+  };
+  $("#lock").onclick = () => {
+    if(moved || warned) return submit();
+    // one reminder, then it's a drop
+    warned = true; $("#lock").textContent = "Move the ball first!"; $(".deck").classList.remove("wiggle"); void app.offsetWidth; $(".deck").classList.add("wiggle"); tone(200,0,.12,"square",.06);
+  };
+  sl.onkeydown = e => { if(e.key==="Enter") $("#lock").click(); };
   $("#quit").onclick = home;
   sl.focus({preventScroll:true});
   // a few seconds to read before the clock runs
   const end = performance.now() + (SECONDS+READ)*1000;
   timer = setInterval(() => {
-    const left = (end - performance.now())/1000;
-    bar.style.transform = `scaleX(${Math.min(1,Math.max(0,left/SECONDS))})`;
-    const s = Math.ceil(left);
-    if(s <= 5 && s > 0 && s < lastTick){ lastTick = s; $("#bar").classList.add("hot"); tone(1100,0,.05,"square",.08); }
+    const left = (end - performance.now())/1000, s = Math.ceil(left);
+    bulbs.forEach((b,i) => b.classList.toggle("off", i>=s));
+    if(s <= 5 && s > 0 && s < lastTick){ lastTick = s; $("#bar").classList.add("hot"); tone(1100,0,.05,"square",.08); buzz(8); }
     if(left <= 0) submit();
   }, 100);
 }
+const shortNum = e => ["1","10","100"][e%3]+["","K","M","B","T","Q","QQ"][Math.floor(e/3)];
 
-function reveal(q, guess){
+function reveal(q, guess, from){
   // An untouched slider or no input is not a guess.
-  const r = guess==null ? Infinity : off(guess, q.answer);
-  const pts = guess==null ? 0 : points(guess, q.answer);
-  const tier = guess==null ? [0,"No guess","🚀"] : tierOf(r);
-  S.total += pts; S.marks.push(tier[2]); S.streak = r <= 1.35 ? S.streak+1 : 0;
-  const d = guess==null ? 2 : Math.abs(Math.log10(guess/q.answer));
-  // Ring radius grows with the square root of d, so the inner tiers stay visible.
-  const radius = x => 110*Math.sqrt(Math.min(x,1));
-  const dist = d > 1 ? 122 : radius(d), ang = Math.random()*Math.PI*2;
-  const rings = [1,Math.log10(5),Math.log10(2),Math.log10(1.35),Math.log10(1.1)];
-  const fills = ["#3a2378","#5cd6ff","#2b1761","#ff4fa3","#c8ff3e"];
-  const times = r < 1.005 ? "Spot on" : `${r<1.1 ? r.toFixed(2) : r<10 ? r.toFixed(1) : fmt(Math.round(r))}× too ${guess>q.answer?"high":"low"}`;
-  const money = q.unit==="US$" ? "$" : "";
-  const miss = guess==null ? "You didn't move the slider" : `You said ${money}${fmt(guess)} · ${times}`;
-  const last = S.i === S.game.qs.length-1;
+  const none = guess==null, r = none ? Infinity : off(guess,q.answer), signed = none ? null : Math.log10(guess/q.answer);
+  const pts = none ? 0 : points(guess,q.answer), tier = none ? [0,"Dropped it","🚀","pink"] : signed < -.699 ? [...tierOf(r).slice(0,1),"Way short","🚀","pink"] : tierOf(r);
+  const was = S.total, last = S.i === S.qs.length-1;
+  S.total += pts; S.marks.push(tier[2]); S.logs.push(none ? null : +signed.toFixed(3)); S.streak = r <= 1.35 ? S.streak+1 : 0;
+  store.set("seen", [...new Set(String(store.get("seen")||"").split("|").filter(Boolean).concat(q.id))].slice(-200).join("|"));
   if(S.g === "daily"){
-    store.set("daily", JSON.stringify({day:DAY, total:S.total, streak:S.streak, marks:S.marks}));
-    const [was,count] = String(store.get("days") || "0:0").split(":").map(Number);
-    if(last && was !== DAY) store.set("days", DAY+":"+(was === DAY-1 ? count+1 : 1));
+    store.set("daily2", JSON.stringify({day:DAY, total:S.total, streak:S.streak, marks:S.marks, logs:S.logs}));
+    const [on,count] = String(store.get("days") || "0:0").split(":").map(Number);
+    if(last && on !== DAY) store.set("days", DAY+":"+(on === DAY-1 ? count+1 : 1));
   }
+  const times = r < 1.005 ? "Spot on." : `${r<1.1 ? r.toFixed(2) : r<10 ? Number(r.toFixed(1)) : fmt(Math.round(r))}× too ${signed>0?"high":"low"}.`;
+  const miss = none ? "The ball never left your hand." : `You said ${cash(q)}${fmt(guess)}. ${times}`;
+  const [n,word] = parts(q.answer,4), num = cash(q)+n, mine = none ? "Oops" : cash(q)+parts(guess)[0];
   show(`${topBar()}
-  <svg class="target" viewBox="-120 -120 240 240" role="img" aria-label="${tier[1]}: target">
-    ${rings.map((x,i) => `<circle r="${radius(x)}" fill="${fills[i]}" stroke="#fff3da" stroke-width="1.5"/>`).join("")}
-    <circle r="3" fill="#1b0b3f"/>
-    <g class="ball"><circle cx="${Math.cos(ang)*dist}" cy="${Math.sin(ang)*dist}" r="12" fill="#ffb52e" stroke="#1b0b3f" stroke-width="3"/></g>
-  </svg>
-  <div class="tier">${tier[2]} ${tier[1]} · +${pts}</div>
-  <div class="truth"><p>${miss}</p><div class="big">${money}${fmt(q.answer,4)}</div><div class="unit">${q.unit}: the real figure</div></div>
-  <div class="fact"><p>${q.fact}</p><a href="${q.url}" target="_blank" rel="noopener">Source: ${q.source}</a></div>
-  <button class="btn" id="next">${last ? "See my score" : "Next question"}</button>`);
-  document.getElementById("say").textContent = `${tier[1]}. ${pts} points. The answer is ${fmt(q.answer,4)} ${q.unit}.`;
+  <div class="jumbo"><p class="counts asked">${q.question}</p><div class="slot"><div class="mine" aria-hidden="true"><span class="big${mine.length>5?" long":""}">${mine}</span><span class="unit">${none ? "" : `<em>${parts(guess)[1]}</em> `}${none ? "" : "is your throw"}</span></div><div class="truth after"><span class="big${num.length>5?" long":""}" id="real">${num}</span><span class="unit">${word ? `<em>${word}</em> ` : ""}${unitOf(q)}</span></div></div>
+    <p class="you after">${miss}</p></div>
+  <div class="stage" id="stage"><div class="stamp after" style="--c:var(--${tier[3]})"><span class="tier">${tier[1]}</span> +${pts}</div></div>
+  <div class="deck"><div class="after"><p id="vs"></p><p class="fact">${q.fact}</p><a href="${q.url}" target="_blank" rel="noopener">Source: ${q.source}</a></div>
+  <button class="btn" id="next">${last ? "See my score" : "Next throw"}</button></div>`,"wait");
+  $("#score").textContent = was;
   $("#quit").onclick = home;
   $("#next").onclick = () => { if(last) finish(); else { S.i++; question(); } };
-  $("#next").focus({preventScroll:true});
-  if(r <= 1.35){ [523,659,784,1047].forEach((f,i) => tone(f,i*.09,.25)); navigator.vibrate?.([40,40,80]); confetti(); }
-  else if(r > 5){ tone(130,0,.5,"sawtooth",.1); }
-  else tone(440,0,.18);
+  throwBall(from, signed, S.i);
+  const here = $("#real");
+  setTimeout(() => {
+    if(!here.isConnected) return;  // they already moved on
+    app.className = "landed"; $("#next").focus({preventScroll:true}); $("#score").textContent = S.total; world.fillTo = fillFor(); world.hit = signed>.699 ? -9 : world.t;
+    document.getElementById("say").textContent = `${tier[1]}. ${pts} points. The answer is ${cash(q)}${fmt(q.answer,4)} ${unitOf(q)}. ${miss}`;
+    const k = world.cam || {x:0,ty:0,r:0};
+    if(r <= 1.35){ world.cheer = 1.6; [523,659,784,1047].forEach((f,i) => tone(f,i*.09,.3)); crowd(1); buzz([40,40,90]); burst(k.x+world.hx*k.r,k.ty+world.hy*k.r,r<=1.1?120:70); }
+    else if(r <= 2){ world.cheer = .8; tone(440,0,.18); tone(554,.1,.2); crowd(.5); }
+    else if(signed > .699){ world.ouch = 1; tone(700,0,.5,"sine",.2,180); tone(180,.12,.5,"sine",.15,420); crowd(0); buzz(120); }
+    else { tone(150,0,.4,"sawtooth",.08,70); crowd(0); }
+    // roll the real number up from what they said
+    if(!calm){ const t0 = performance.now(), roll = now => { const p = Math.min(1,(now-t0)/650); if(!here.isConnected) return;
+      here.textContent = p<1 ? cash(q)+parts(q.answer*(.2+.8*(1-Math.pow(1-p,3))),3)[0] : num; if(p<1) requestAnimationFrame(roll); }; if(!word) requestAnimationFrame(roll); }
+    // Reddit fills this in with how everyone else did
+    window.onGuess?.(q, signed, (line, others) => { if(here.isConnected){ $("#vs").textContent = line; world.others = others.map((d,i) => spot(d,i+50)); } });
+  }, calm ? 0 : FLIGHT*1000);
 }
 
-function confetti(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for(let i=0;i<60;i++){
-    const e = document.createElement("i"), t = 1.2+Math.random()*1.4;
-    e.className = "conf";
-    e.style.cssText = `left:${Math.random()*97}vw;background:var(--${["lime","pink","sky","amber","cream"][i%5]});animation-duration:${t}s;animation-delay:${Math.random()*.3}s`;
-    document.body.append(e); setTimeout(() => e.remove(), (t+.4)*1000);
-  }
+function persona(){
+  const l = S.logs.filter(x => x!=null), n = l.length, a = l.map(Math.abs), high = l.filter(x => x>.02).length, low = l.filter(x => x<-.02).length;
+  return S.logs.length-n > S.logs.length/2 ? "The Butterfingers" : a.reduce((s,x) => s+x,0)/n < .14 ? "The Sniper"
+    : a.some(x => x<.131) && a.some(x => x>.8) ? "The Chaos Merchant" : high >= n*.8 ? "The Exaggerator" : low >= n*.8 ? "The Lowballer" : "The Steady Arm";
 }
-
 function finish(){
-  const g = S.game, max = g.qs.length*100, daily = S.g === "daily";
-  const prev = store.get("best"+S.g);
-  const isBest = prev==null || S.total > +prev;
+  const max = S.qs.length*100, daily = S.g === "daily", prev = store.get("best"+S.g), isBest = prev==null || S.total > +prev;
   if(isBest) store.set("best"+S.g, S.total);
-  const full = Math.round(S.total/max*100);
-  const rank = RANKS.find(r => full*5 >= r[0])[1];
-  const text = `Ballpark ${g.icon} ${g.name}\n${S.marks.join("")}\n${S.total}/${max} · stadium ${full}% full\n${SITE}`;
-  show(`<div class="top"><span>${g.icon} ${g.name}</span>${soundBtn()}</div>
-  <div class="board" style="text-align:center"><div class="big">${S.total}</div><div class="unit">out of ${max}</div>
-  <h2>${rank}</h2><div class="emojis" role="img" aria-label="Your results">${S.marks.map((m,i)=>`<span style="animation-delay:${i*.1}s">${m}</span>`).join("")}</div>
-  <div class="bar" role="img" aria-label="Stadium ${full}% full" style="margin:0 12px 6px;background:var(--bg)"><i style="width:${full}%"></i></div>
-  <p>Stadium ${full}% full</p>
-  <p><strong>${daily ? `📅 ${dayStreak()}-day streak · next round in ${nextIn()}` : isBest ? "New personal best!" : "Personal best: "+prev}</strong></p></div>
+  const full = Math.round(S.total/max*100), rank = RANKS.find(r => full*5 >= r[0])[1], who = persona(), streak = dayStreak();
+  const text = `Ballpark ${S.name}\n${S.marks.join("")}\n${S.total}/${max}, stadium ${full}% full\n${who}${daily && streak>1 ? `, ${days(streak)}` : ""}\n${SITE}`.trim();
+  const nextG = GAMES.map((_,i) => i).filter(i => i !== S.g).sort((a,b) => (store.get("best"+a)??-1)-(store.get("best"+b)??-1))[0];
+  ball = null; world.others = []; world.fillTo = Math.max(.03,full/100);
+  show(`<div class="top"><button class="ic" id="quit" aria-label="Back to home">${icon.x}</button><span>${S.name}</span>${soundBtn()}</div>
+  <div class="jumbo truth"><span class="big" id="total">${S.total}</span><span class="unit">out of ${max}. ${rank}.</span>
+    <p class="you">${daily ? `${streak > 1 ? days(streak) : "Day one"}. Next round in ${nextIn()}.` : isBest ? "New personal best!" : `Your best is ${prev}.`}</p></div>
+  <div class="stage" id="stage"><div class="stamp" style="--c:var(--lime)">${full}% full</div></div>
+  <div class="deck"><div class="marks" role="img" aria-label="Your results: ${S.marks.map(m => TIERS.find(t => t[2]===m)[1]).join(", ")}">${S.marks.map((m,i) => `<span style="animation-delay:${i*.09}s">${m}</span>`).join("")}</div>
+  <div class="persona"><b>${who}</b>${PERSONAS[who]}</div><p id="vs" style="text-align:center"></p>
   <button class="btn" id="copy">Copy my result</button><div id="fallback"></div>
-  <button class="btn ghost" id="again">Play another game</button>`);
+  <div class="pair"><button class="btn quiet" id="pic">Save picture</button><button class="btn quiet" id="again">Play another</button></div></div>`,"landed");
+  $("#quit").onclick = home; $("#again").onclick = () => start(nextG);
   $("#copy").onclick = async () => {
-    try{ await navigator.clipboard.writeText(text); $("#copy").textContent = "Copied. Go flex."; }
+    try{ await navigator.clipboard.writeText(text); $("#copy").textContent = "Copied. Go flex."; tone(660); tone(990,.08); }
     catch{
       $("#fallback").innerHTML = `<textarea rows="5" readonly aria-label="Your result, select and copy"></textarea>`;
       const t = $("textarea"); t.value = text; t.focus(); t.select();
       $("#copy").textContent = "Select the text below to copy";
     }
   };
-  $("#again").onclick = home;
+  $("#pic").onclick = () => picture(full, max, who);
   $("#copy").focus({preventScroll:true});
-  if(S.total >= max*.6) confetti();
+  const party = full >= 60; world.cheer = party ? 3 : full >= 35 ? 1 : 0; crowd(party ? 1 : full >= 35 ? .5 : 0);
+  if(party) for(let i=0;i<5;i++) setTimeout(() => { if($("#total")){ burst(W/2+(Math.random()-.5)*Math.min(W,440)*.8,H*(.3+Math.random()*.15),30,300,420); noise(300,90,.3,.25); } }, 250+i*420);
+  window.onResult?.({marks:S.marks, total:S.total, max, name:S.name, who, daily}, line => { if($("#total")) $("#vs").textContent = line; });  // Reddit adds its comment button here
 }
-home();
+// A 1080 x 1350 card of your own stadium, crowd and all.
+async function picture(full, max, who){
+  const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 1080; c.height = 1350;
+  x.save(); x.scale(2.4,2.4); drawScene(x,450,562.5,frame(15,190,420,330),{...world,fill:Math.max(.03,full/100),cheer:1,others:[],hit:-9,ouch:0}); x.restore();
+  const put = (s,y,size,col,wt=800) => { x.font = `${wt} ${size}px "Bricolage Grotesque",sans-serif`; x.fontStretch = size > 100 ? "condensed" : "normal"; x.textAlign = "center"; x.fillStyle = col; x.fillText(s,540,y); };
+  put("Ballpark",190,190,"#7a1f63"); put("Ballpark",180,190,C.pink); put("Ballpark",170,190,C.cream);
+  put(`${S.total}`,390,230,C.lime); put(`out of ${max}. ${who}.`,455,48,C.cream,700);
+  x.fillStyle = "#12062ed9"; x.fillRect(0,1190,1080,160); put(S.marks.join(" "),1262,64,C.cream); put(SITE.replace(/^https:\/\/|\/$/g,"") || "Ballpark",1322,34,C.amber,600);
+  const blob = await new Promise(r => c.toBlob(r,"image/png")), file = new File([blob],"ballpark.png",{type:"image/png"});
+  try{ if(navigator.canShare?.({files:[file]})) return await navigator.share({files:[file],text:SITE}); }catch(e){ if(e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ballpark.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),4000);
+  if($("#pic")) $("#pic").textContent = "Saved!";
+}
+if(!document.getElementById("play")) home();  // the Reddit feed card brings its own page
+requestAnimationFrame(tick);
 </script>
 </body>
 </html>
